@@ -7,7 +7,7 @@
 # Зелёный статус НЕ подтверждает выпуск целиком: точные SHA и указатель подмодуля сверяет проверка_после_публикации.sh (kit).
 name: Seasonal theme check
 # fresll/molbio: main публикуется GitHub Pages сразу после push (проверка не блокирует публикацию, а сигнализирует).
-# Проверяются курс МБ (все страницы, кроме корневых index.html и 404.html домена EDU) и курс «Биология» в подмодуле bio/
+# Проверяются входная страница EDU (index.html в корне: строка с data-page="edu", сцена и звук поезда), курс МБ (все страницы, кроме корневых index.html и 404.html домена EDU) и курс «Биология» в подмодуле bio/
 # (его указатель меняет Action «Sync Biology to MAZUNIN EDU» коммитом «Sync Biology course» — он тоже проверяется).
 # Различаются состояния: оба курса с темой; оба без темы (до выпуска / полный откат); переходное (один курс с темой — ожидание
 # синхронизации); подмодуль не извлечён (warning). Ошибка — только страница или файл с неверным подключением.
@@ -86,6 +86,14 @@ jobs:
               return ('ошибка' if bad else 'тема'), bad
 
           mb_state, bad = check(pathlib.Path('.'), 'mb')
+          # входная страница edu.mazunin.science: подключение либо есть у неё и у курса, либо нет у обоих (полный откат)
+          home = BLOCK.findall(pathlib.Path('index.html').read_text(encoding='utf-8'))
+          if home != (['<script src="winter-theme.js" defer data-course="mb" data-page="edu"></script>'] if mb_state != 'нет' else []):
+              bad.append(f'index.html (входная страница): неверное подключение: {home}')
+          if home:
+              for m in ['winter-train-sound.js'] + [f'winter-scene/{n}.webp' for n in ('rail-day', 'rail-night', 'rail-a', 'rail-z', 'rail-l', 'train-day', 'train-night', 'train-a')]:
+                  if not pathlib.Path(m).exists(): bad.append(f'нет {m} (входная страница)')
+              if DEBUG.search(pathlib.Path('winter-train-sound.js').read_text(encoding='utf-8')) if pathlib.Path('winter-train-sound.js').exists() else False: bad.append('winter-train-sound.js: отладочный код')
           sub = subprocess.run(['git', 'ls-tree', 'HEAD', 'bio'], capture_output=True, text=True).stdout.split()
           sub_sha = sub[2] if len(sub) >= 3 else 'нет'
           if not any(pathlib.Path('bio').glob('*.html')):

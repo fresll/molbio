@@ -311,6 +311,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 <!--return-nav:end-->
 <style id="nav-focus-2026-11-24">/* аудит навигации 24.11.2026: видимая рамка фокуса у кнопок механизмов */.sclist button:focus-visible{outline:3px solid var(--on-line,#B06E05);outline-offset:2px}</style>
+<!--c3:start--><link rel="stylesheet" href="mb-cell-3d.css"><script>try{if(window.WebGL2RenderingContext&&localStorage.getItem("mb-cell-view")!=="flat")document.documentElement.classList.add("c3-try")}catch(e){document.documentElement.classList.add("c3-try")}</script><script src="mb-cell-3d.js" defer onerror="document.documentElement.classList.remove('c3-try')"></script><!--c3:end-->
 <!--winter:start--><script src="winter-theme.js" defer data-course="mb"></script><!--winter:end-->
 </head>
 <body>
@@ -334,7 +335,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   </div>
  </header>
  <main class="stage" aria-label="Клетка и промотор гена-мишени">
-  <div class="canvas"><div id="cell" style="width:100%;height:100%"></div><span class="stagehint" id="hint"></span>
+  <div class="canvas"><!--c3-box:start--><div class="c3" id="c3"></div><!--c3-box:end--><div id="cell" style="width:100%;height:100%"></div><span class="stagehint" id="hint"></span>
   </div>
   <div class="locus"><div id="locus" style="flex:1;min-height:0"></div>
    <div class="legend" id="legend" aria-label="Условные обозначения"></div>

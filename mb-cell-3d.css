@@ -1,0 +1,100 @@
+/* Интерактивная клетка раздела I: объёмная сцена (mb-cell-3d.js). Цвета и шрифты — переменные страницы, обе темы. */
+.c3{--c3-hi:#B85F00;--c3-no:#B3261E;--c3-glass:rgba(255,255,255,.9);--c3-wire:rgba(30,55,80,.55);--c3-halo:#fff;--c3-soft:var(--u-soft,#E2F0F8);--c3-soft2:#94A3B8;--c3-ln:rgba(255,255,255,.82);display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .c3{--c3-hi:#F2A33A;--c3-no:#FF8A80;--c3-glass:rgba(16,23,30,.88);--c3-wire:rgba(20,30,40,.7);--c3-halo:#0D1217}}
+:root[data-theme="dark"] .c3{--c3-hi:#F2A33A;--c3-no:#FF8A80;--c3-glass:rgba(16,23,30,.88);--c3-wire:rgba(20,30,40,.7);--c3-halo:#0D1217}
+.c3:not(:empty){display:block}
+.c3 [hidden]{display:none!important}
+.c3 button{font:inherit;color:inherit;cursor:pointer}
+.c3 :focus-visible{outline:3px solid var(--on-line);outline-offset:2px}
+.c3-lock{overflow:hidden}.c3-lock #rn-bar{display:none!important}
+/* пока сцена есть, плоский рисунок скрыт, но остаётся в странице: по нему строится список сокращений */
+.c3-try .canvas>#cell{visibility:hidden}
+.c3-on .canvas>#cell,.c3-on .canvas>#hint{display:none}
+.c3-on .canvas>.c3{position:absolute;inset:0}
+.c3-stage{position:absolute;inset:0;overflow:hidden;background:var(--surface-2);font-size:14px;line-height:1.35}
+.c3-cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;transition:opacity .18s}
+.c3-cv:active{cursor:grabbing}
+.c3-stage .c3-cv:focus-visible{outline-offset:-3px}
+.c3.full{position:fixed!important;inset:0;z-index:2147482990;background:var(--bg)}
+.c3.full .c3-cv{touch-action:none}
+.c3.full .c3-off{display:none}
+.canvas .c3-wires,.canvas .c3-arr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;aspect-ratio:auto}
+.c3-wires path{fill:none;stroke:var(--c3-wire);stroke-width:1.2}
+.c3-wires circle{fill:var(--surface);stroke:var(--c3-wire);stroke-width:1.3}
+.c3-arr path{stroke-linecap:round}
+.c3-arr path:not(.hd){fill:none}
+.c3-arr path.hl{stroke:var(--c3-ln);opacity:.7}
+.c3-arr path.hd{stroke:var(--c3-ln);stroke-width:1}
+.c3-arr .pd{stroke:#fff;stroke-width:1.4}
+.c3-arr g g{transition:opacity .25s}
+.c3-arr .k-mv .ln,.c3-arr .k-inh .ln{animation:c3-run 1.1s linear infinite}
+@keyframes c3-run{to{stroke-dashoffset:-24}}
+.c3-stage[data-tr] .c3-labs,.c3-stage[data-tr] .c3-wires,.c3-stage[data-tr] .c3-arr{visibility:hidden}
+.c3-labs{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.c3 .c3-lb{position:absolute;left:0;top:0;margin:0;border:0;background:none;padding:0;font-size:13.5px;line-height:17px;width:max-content;max-width:190px;text-align:center;text-wrap:balance;color:var(--ink);opacity:0;transition:opacity .2s;pointer-events:none}
+.c3 button.c3-lb{pointer-events:auto}
+.c3 .c3-lb.k-ch,.c3 .c3-lb.k-in:not(.body){background:var(--c3-glass);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:6px;padding:2px 8px 2px 7px;font-weight:600}
+.c3 button.c3-lb.k-ch:hover,.c3 button.c3-lb.k-in:not(.body):hover{border-color:var(--acc);border-left-color:var(--c);color:var(--acc)}
+.c3 .c3-lb.it{font-style:italic}
+.c3-lb .nb{white-space:nowrap}
+.c3-lb svg{width:26px;height:14px;vertical-align:-2px;margin-right:6px}
+.c3 .c3-lb.k-sm,.c3 .c3-lb.k-pl{font-weight:600;font-size:13px;color:#22303F;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 5px #fff}
+.c3 .c3-lb.k-lo{font-size:13px;color:var(--ink);background:var(--c3-glass);border-radius:5px;padding:1px 6px;font-weight:500}
+.c3 .c3-lb.body{font-weight:700;line-height:1.1;color:#fff;max-width:none;white-space:nowrap;text-shadow:0 0 3px rgba(10,20,35,.85),0 0 5px rgba(10,20,35,.55)}
+.c3 .c3-lb.body.off{color:#1F2C3A;text-shadow:0 0 3px #fff,0 0 4px #fff}
+.c3 .c3-lb.k-pin{width:40px;height:40px;padding:0;pointer-events:auto}
+.c3-lb.k-pin b{position:absolute;inset:4px;display:grid;place-items:center;border-radius:50%;background:#0B5E8E;border:2.5px solid #fff;color:#fff;font-size:14.5px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums;box-shadow:0 1px 5px rgba(0,0,0,.35);transition:transform .15s}
+.c3-lb.k-pin:hover b,.c3-lb.k-pin:focus-visible b{transform:scale(1.16);background:var(--c3-hi)}
+.c3-cap{position:absolute;left:8px;top:8px;max-width:calc(100% - 16px);z-index:3;display:flex;align-items:center;gap:2px;background:var(--c3-glass);border:1px solid var(--line);border-radius:8px;padding:3px 10px;font-size:14px;line-height:1.3}
+.c3-cap b{font-weight:600}
+.c3-cap button{display:none;border:0;background:none;width:38px;height:34px;padding:0;font-size:13px;border-radius:7px;color:var(--acc)}
+.c3-cap button:disabled{opacity:.3;cursor:default}
+.c3.full .c3-cap button{display:block}
+.c3.full .c3-cap{padding:3px 4px;font-size:16px}
+.c3-sc{display:none;position:absolute;z-index:2;background:var(--c3-glass);border:1px solid var(--line);border-radius:7px;padding:2px 9px;font-size:13.5px;font-weight:600;max-width:calc(50% - 20px)}
+.c3-sc.b{color:var(--c3-no)}
+.c3-stage[data-split="1"] .c3-sc,.c3-stage[data-split="2"] .c3-sc{display:block}
+.c3-stage[data-split="1"] .c3-sc{bottom:54px;left:8px}
+.c3-stage[data-split="1"] .c3-sc.b{left:calc(50% + 8px)}
+.c3-stage[data-split="1"]:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:var(--surface)}
+.c3-stage[data-split="2"]:after{content:"";position:absolute;top:50%;left:0;right:0;height:3px;margin-top:-1.5px;background:var(--surface)}
+.c3-stage[data-split="2"] .c3-sc{right:8px;top:8px;max-width:70%}
+.c3-stage[data-split="2"] .c3-sc.b{top:calc(50% + 8px)}
+.c3-veil{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:20px;background:rgba(255,255,255,.42);color:#22303F;pointer-events:none;z-index:2;text-shadow:0 0 6px #fff,0 0 6px #fff}
+.c3-veil b{font-size:22px;font-weight:600}.c3-veil span{font-size:15px}
+.c3-tip,.c3-hint{position:absolute;background:var(--ink);color:var(--surface);font-size:13.5px;padding:3px 9px;border-radius:6px;pointer-events:none;z-index:4}
+.c3-tip{left:0;top:0;max-width:280px}
+.c3-hint{left:50%;bottom:56px;transform:translateX(-50%);padding:7px 14px;width:max-content;max-width:88%;text-align:center}
+.c3-zoom{position:absolute;right:8px;bottom:8px;display:flex;gap:4px;z-index:3}
+.c3 .c3-zoom button{width:36px;height:36px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--c3-glass);font-size:17px;line-height:1}
+.c3 .c3-zoom button:hover{background:var(--c3-soft)}
+.c3 .c3-zoom .c3-off{width:auto;font-size:13px;padding:0 10px}
+.c3-load{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);background:var(--surface-2);z-index:4}
+.c3-alt{position:absolute;right:8px;top:6px;margin:0;z-index:2}
+.c3-alt button{border:1px solid var(--line);border-radius:7px;background:rgba(255,255,255,.92);color:#0B5E8E!important;font-size:13px!important;padding:4px 10px}
+
+/* узкий экран: сцена остаётся сверху, под ней этапы и разбор, затем шкалы и условные обозначения */
+@media (max-width:1100px){
+ .c3-on .app{display:flex;flex-direction:column;align-items:stretch}
+ .c3-on .stage{display:contents}
+ .c3-on .canvas{flex:none;aspect-ratio:auto;height:56vh;height:56svh;min-height:300px;order:1;position:sticky;top:0;z-index:5}
+ .c3-on .timebar{order:2}.c3-on .side{order:3}.c3-on .locus{order:4}
+ /* обзор: пустые строки режимов и этапов не разделяют сцену и вводный текст */
+ .c3-on .overview .tabs,.c3-on .overview .ctrls,.c3-on .overview #bLink,.c3-on .overview .timebar{display:none}
+ .c3-on .overview .locus{order:2}
+ /* сравнение одно под другим: названия половин — у границы, шапка их не закрывает */
+ .c3-stage[data-split="2"] .c3-sc.a{top:auto;bottom:calc(50% + 6px)}
+ .c3-stage[data-split="2"] .c3-sc.b{top:calc(50% + 6px)}
+ .c3-cap button{display:block}
+ .c3-cap{padding:2px 3px}
+}
+@media (max-width:640px){
+ .c3-on .canvas{height:45vh;height:45svh;min-height:290px}
+ .c3 .c3-lb{font-size:12.5px;line-height:15px;max-width:150px}
+ .c3 .c3-lb.k-ch,.c3 .c3-lb.k-in:not(.body){padding:1px 6px 1px 5px;border-left-width:3px}
+ .c3-cap{font-size:13.5px}
+ .c3 .c3-zoom .c3-off{font-size:12.5px;padding:0 8px}
+ .c3-veil b{font-size:19px}.c3-veil span{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){.c3 *{transition:none!important;animation:none!important}}
+@media print{.c3{display:none!important}.c3-on .canvas>#cell{display:block;visibility:visible}}

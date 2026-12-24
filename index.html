@@ -159,6 +159,10 @@ footer { margin-top: 26px; border-top: 1px solid var(--border); padding-top: 12p
   footer { margin-top: clamp(14px, 1.7vh, 23px); padding-top: 9px; }
 }
 
+@media (min-width: 761px) and (max-width: 860px) {
+  .timeline-head, .year-row { grid-template-columns: var(--year-width) minmax(0, 1fr) minmax(0, 1fr); }
+}
+
 @media (max-width: 760px) {
   .timeline-head { display: none; }
   .title { margin-bottom: 24px; }
@@ -176,6 +180,10 @@ footer { margin-top: 26px; border-top: 1px solid var(--border); padding-top: 12p
   .clinic-stage { grid-column: 1; }
   .clinic-stage h3 { display: block; font-size: 13px; color: var(--accent); margin-bottom: 5px; }
   .preview { --axis-x: 3px; --content-offset: 20px; }
+}
+@media (max-width: 340px) {
+  .clinic-stage { padding-inline: 10px; }
+  .cycles li { column-gap: 5px; }
 }
 
 .footer-university { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; }
@@ -287,9 +295,20 @@ footer { margin-top: 26px; border-top: 1px solid var(--border); padding-top: 12p
 <span>Неврология</span><small>7 семестр</small>
 </li>
 <li>
-<span>Офтальмология</span><small>8 семестр</small>
+<span>Офтальмология</span><small>7 семестр</small>
 </li>
-<li><span>Иммунология и аллергология</span></li>
+<li>
+<span>Дерматовенерология</span><small>7 семестр</small>
+</li>
+<li>
+<span>Урология</span><small>7 семестр</small>
+</li>
+<li>
+<span>Иммунология и аллергология</span><small>8 семестр</small>
+</li>
+<li>
+<span>Внутренние болезни</span><small>8 семестр</small>
+</li>
 </ul>
 </div></section><section class="year-row" aria-labelledby="year-5"><h2 class="year" id="year-5">5 курс</h2>
 <div class="disciplines"><div class="card">
@@ -300,16 +319,25 @@ footer { margin-top: 26px; border-top: 1px solid var(--border); padding-top: 12p
 <h3>Генетика в клинических циклах</h3>
 <ul class="cycles">
 <li>
-<span>Репродукция</span><small>9 семестр</small>
+<span>Акушерство и гинекология</span><small>8–9 семестры</small>
+</li>
+<li>
+<span>Онкология</span><small>9 семестр</small>
+</li>
+<li>
+<span>Оториноларингология</span><small>9 семестр</small>
 </li>
 <li>
 <span>Психиатрия</span><small>9 семестр</small>
 </li>
 <li>
-<span>Ортопедия</span><small>10 семестр</small>
+<span>Внутренние болезни</span><small>9–10 семестры</small>
 </li>
 <li>
-<span>Фармакогенетика</span><small>10 семестр</small>
+<span>Педиатрия</span><small>9–10 семестры</small>
+</li>
+<li>
+<span>Травматология и ортопедия</span><small>10 семестр</small>
 </li>
 </ul>
 </div></section><section class="year-row clinical-only" aria-labelledby="year-6"><h2 class="year" id="year-6">6 курс</h2>
@@ -318,12 +346,6 @@ footer { margin-top: 26px; border-top: 1px solid var(--border); padding-top: 12p
 <ul class="cycles">
 <li>
 <span>Эндокринология</span><small>11 семестр</small>
-</li>
-<li>
-<span>Урология</span><small>11 семестр</small>
-</li>
-<li>
-<span>Онкология</span><small>12 семестр</small>
 </li>
 </ul>
 </div></section><p class="route-note">На старших курсах геномные данные помогают связать клеточные механизмы с проявлениями болезни</p>

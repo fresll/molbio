@@ -1746,12 +1746,12 @@ function signalLayer(s, cond) {
     <path d="M378 66 v42 M386 66 v42 M394 66 v42" stroke="#B9A5C9" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="3 3"/>
     <text x="404" y="120" class="lbs" fill="#8B7CA6">β2-АР (окно)</text></g>`);
   /* Gs и аденилатциклаза */
-  if (s.ract >= 2) L.push(`<g><ellipse cx="304" cy="146" rx="20" ry="8" fill="#BFDBFE" stroke="${C.sig}"/><text x="304" y="149.5" class="tiny" text-anchor="middle">Gαs·GTP</text></g>`);
+  if (s.ract >= 2) L.push(`<g><ellipse cx="302" cy="132" rx="20" ry="8" fill="#BFDBFE" stroke="${C.sig}"/><text x="302" y="135.5" class="tiny" text-anchor="middle">Gαs·GTP</text></g>`);
   const ac = s.ac > 0;
   L.push(`<g class="hot" data-ph="2" tabindex="0" role="button" aria-label="Аденилатциклаза: этап 2">
     <rect class="hl" x="322" y="84" width="20" height="18" rx="4" fill="${ac ? '#DBEAFE' : '#F1F5F9'}" stroke="${ac ? C.sig : '#94A3B8'}" stroke-width="1.6"/>
     <text x="346" y="104" class="lbs" fill="${ac ? C.sig : '#94A3B8'}">АЦ</text></g>`);
-  if (s.ract >= 2) L.push(arrow(312, 138, 330, 104, C.sig, 'inf'));
+  if (s.ract >= 2) L.push(arrow(316, 125, 330, 104, C.sig, 'inf'));
   /* cAMP в цитоплазме */
   const nC = [0, 3, 7, 12][s.camp];
   let cs = '';
@@ -1764,28 +1764,32 @@ function signalLayer(s, cond) {
   L.push(`<g class="hot" data-ph="4" tabindex="0" role="button" aria-label="PKA: этап 4">
     <rect class="hl" x="240" y="278" width="48" height="40" rx="8" fill="transparent" stroke="none"/>
     ${pkaOn
-      ? `<circle cx="252" cy="296" r="11" fill="#DBEAFE" stroke="${col.pka}" stroke-width="2"/><text x="252" y="300" class="tiny" text-anchor="middle" font-weight="700" fill="${col.pka}">C</text>
-         <circle cx="278" cy="300" r="11" fill="#DBEAFE" stroke="${col.pka}" stroke-width="2"/><text x="278" y="304" class="tiny" text-anchor="middle" font-weight="700" fill="${col.pka}">C</text>`
+      ? `<circle cx="248" cy="296" r="11" fill="#DBEAFE" stroke="${col.pka}" stroke-width="2"/><text x="248" y="300" class="tiny" text-anchor="middle" font-weight="700" fill="${col.pka}">C</text>
+         <circle cx="282" cy="296" r="11" fill="#DBEAFE" stroke="${col.pka}" stroke-width="2"/><text x="282" y="300" class="tiny" text-anchor="middle" font-weight="700" fill="${col.pka}">C</text>
+         <rect x="246" y="314" width="38" height="14" rx="7" fill="#CCFBF1" stroke="${col.akap}"/><text x="265" y="324.5" class="tiny" text-anchor="middle" fill="${col.akap}">R₂</text>
+         ${[251, 259, 271, 279].map(x => `<circle cx="${x}" cy="313" r="3" fill="${col.camp}"/>`).join('')}`
       : `<rect x="242" y="286" width="42" height="24" rx="8" fill="#F1F5F9" stroke="#94A3B8"/><text x="263" y="302" class="tiny" text-anchor="middle" fill="#64748B">R₂C₂</text>`}
-    <text x="294" y="304" class="lbs" fill="${pkaOn ? col.pka : '#64748B'}">PKA</text></g>`);
-  if (s.akap >= 2) L.push(`<path d="M236 300 q-10 6 -10 18" fill="none" stroke="${col.akap}" stroke-width="3" stroke-linecap="round"/><text x="184" y="336" class="lbs" fill="${col.akap}">AKAP</text>`);
+    <text x="298" y="${pkaOn ? 318 : 304}" class="lbs" fill="${pkaOn ? col.pka : '#64748B'}">PKA</text></g>`);
+  if (s.akap >= 2) L.push(`<path d="${pkaOn ? 'M246 321' : 'M244 304'} q-16 2 -20 18" fill="none" stroke="${col.akap}" stroke-width="3" stroke-linecap="round"/><text x="184" y="340" class="lbs" fill="${col.akap}">AKAP</text>`);
   /* гликогенфосфорилаза a у гликогена */
   const pA = s.phos > 0;
   L.push(`<g class="hot" data-ph="5" tabindex="0" role="button" aria-label="Гликогенфосфорилаза: этап 5">
-    <rect class="hl" x="218" y="244" width="40" height="26" rx="8" fill="transparent" stroke="none"/>
-    <ellipse cx="238" cy="257" rx="15" ry="9" fill="${pA ? col.phos : '#E2E8F0'}" stroke="${pA ? '#92400E' : '#94A3B8'}"/>
-    <text x="238" y="260.5" class="tiny" text-anchor="middle" fill="${pA ? '#fff' : '#64748B'}" font-weight="600">${pA ? 'a' : 'b'}</text>
-    ${pA ? `<circle cx="253" cy="249" r="4.4" fill="${C.p}"/><text x="253" y="252" class="pp">P</text>` : ''}
-    <text x="222" y="238" class="lbs" fill="${pA ? '#92400E' : '#64748B'}">фосфорилаза ${pA ? 'a' : 'b'}</text></g>`);
-  if (pkaOn && s.phk >= 2) L.push(arrow(262, 300, 244, 270, col.pka, 'cat'));
+    <rect class="hl" x="188" y="244" width="40" height="26" rx="8" fill="transparent" stroke="none"/>
+    <ellipse cx="208" cy="257" rx="15" ry="9" fill="${pA ? col.phos : '#E2E8F0'}" stroke="${pA ? '#92400E' : '#94A3B8'}"/>
+    <text x="208" y="260.5" class="tiny" text-anchor="middle" fill="${pA ? '#fff' : '#64748B'}" font-weight="600">${pA ? 'a' : 'b'}</text>
+    ${pA ? `<circle cx="223" cy="249" r="4.4" fill="${C.p}"/><text x="223" y="252" class="pp">P</text>` : ''}
+    <text x="146" y="281" class="lbs" fill="${pA ? '#92400E' : '#64748B'}">фосфорилаза ${pA ? 'a' : 'b'}</text></g>`);
+  /* киназа фосфорилазы: звено между PKA и фосфорилазой */
+  if (cond !== 'gsd') L.push(`<g><ellipse cx="262" cy="260" rx="15" ry="9" fill="${s.phk > 0 ? '#CCFBF1' : '#F1F5F9'}" stroke="${s.phk > 0 ? '#0F766E' : '#94A3B8'}" stroke-width="1.6"/>${s.phk > 0 ? `<circle cx="276" cy="253" r="4.4" fill="${C.p}"/><text x="276" y="256" class="pp">P</text>` : ''}<text x="284" y="264" class="lbs" fill="${s.phk > 0 ? '#0F766E' : '#64748B'}">киназа фосфорилазы</text></g>`);
+  if (pkaOn && s.phk >= 1) { const w = s.phk >= 2 ? 1 : .45; L.push(`<g opacity="${w}">${arrow(252, 285, 259, 271, col.pka, 'cat')}${pA ? arrow(246, 260, 226, 258, '#0F766E', 'cat') : ''}</g>`); }
   if (pA) { for (let i = 0; i < [0, 1, 2, 3][s.phos]; i++) L.push(`<circle cx="${250 + i * 9}" cy="${356 + (i % 2) * 6}" r="2.6" fill="${col.glc}"/>`); }
   /* CREB в ядре */
   const cON = s.pcreb > 0;
   L.push(`<g class="hot" data-ph="5" tabindex="0" role="button" aria-label="CREB в ядре: этап 5">
     <rect class="hl" x="436" y="300" width="52" height="24" rx="8" fill="transparent" stroke="none"/>
     <ellipse cx="458" cy="312" rx="16" ry="9" fill="${cON ? col.creb : '#DDD6FE'}" opacity="${cON ? 1 : .55}"/><text x="458" y="316" class="pp" style="font-size:9px">CREB</text>
-    ${cON ? `<circle cx="472" cy="304" r="4.4" fill="${C.p}"/><text x="472" y="307" class="pp">P</text>` : ''}</g>`);
-  if (pkaOn && cON) L.push(arrow(300, 240, 444, 306, col.pka, 'cat'));
+    ${cON ? `<circle cx="472" cy="304" r="4.4" fill="${C.p}"/><text x="472" y="307" class="pp">P</text>${s.pcreb >= 2 ? `<circle cx="444" cy="304" r="4.4" fill="${C.p}"/><text x="444" y="307" class="pp">P</text>` : ''}` : ''}</g>`);
+  if (pkaOn && cON) L.push(`<g opacity="${s.pcreb >= 2 ? 1 : .4}">${arrow(293, 292, 440, 309, col.pka, 'cat')}</g>`);
   /* выход глюкозы в синусоид */
   if (s.gluc > 0) { const gp = [[176, 456], [184, 482], [192, 510]];
     L.push(`<path d="M170 436 L198 528" stroke="${col.glc}" stroke-width="1.6" stroke-dasharray="3 4" marker-end="url(#infA)"/>`);
@@ -2073,7 +2077,7 @@ function drawLayer(s, cond) {
   if (s.sac > 0 || s.apic > 0) L.push(`<path fill="none" d="M120 163 C 114 170 110 174 106 177" stroke="${C.foxo}" stroke-width="1.8" stroke-dasharray="3 4" marker-end="url(#mvF)" opacity=".8"/>`);
   /* канальцевая (апикальная) мембрана — левый каналец (96,186) */
   L.push(`<g class="hot" data-ph="5" tabindex="0" role="button" aria-label="Канальцевая мембрана: этап 5"><circle class="hl" cx="96" cy="186" r="19" fill="transparent"/>
-    ${s.apic > 0 ? [[80, 176], [84, 200], [108, 198], [110, 176]].slice(0, DOTN(s.apic)).map(([x, y]) => `<rect x="${x}" y="${y}" width="7" height="8" rx="1.5" fill="${CA}"/>`).join('') : ''}</g>`);
+    ${s.apic > 0 ? [[103, 175], [104, 189], [97, 166], [98, 198]].slice(0, DOTN(s.apic)).map(([x, y]) => `<rect x="${x}" y="${y}" width="7" height="8" rx="1.5" fill="${CA}"/>`).join('') : ''}</g>`);
   return L.join('');
 }
 function zoomSVG(s, cond) {
@@ -2241,7 +2245,7 @@ const CTL = {
 /* воздействия: функция меняет копию контроля; st — статус каждой изменённой величины */
 const IV = {
   ctl: {label: 'Контроль', short: 'контроль', st: {mtor: 'V', srebp: 'F', s6k: 'F', pepck: 'F', ampk: 'V'}, mod: s => s},
-  rap: {label: 'Ингибитор mTORC1 (рапамицин / Torin)', short: 'ингибитор mTORC1',
+  rap: {label: 'Ингибитор mTORC1 (рапамицин)', short: 'ингибитор mTORC1',
     why: 'mTORC1 подавлен: p-S6K не растёт, индукция мРНК SREBP-1c блокирована. Ветвь FOXO1 не зависит от mTORC1, поэтому глюконеогенез (мРНК PEPCK) остаётся подавленным. Петля S6K → IRS1 ослабевает, и p-AKT остаётся высоким.',
     st: {mtor: 'F', s6k: 'F', srebp: 'F', akt: 'V', irs: 'V', pepck: 'F', foxo: 'V'}, src: ['Li2010', 'Owen2012', 'Thoreen2009', 'Yecies2011'],
     note: 'В гепатоцитах крысы субнаномолярный рапамицин блокировал индукцию мРНК SREBP-1c инсулином, но не подавление мРНК PEPCK (Li 2010). Рапамицин не полностью подавляет фосфорилирование 4E-BP1 (Thoreen 2009) — в модели mTORC1 для простоты выключен полностью. Рост p-AKT из-за ослабления петли — вывод (длительный рапамицин может, напротив, снизить p-AKT, нарушая mTORC2, — здесь не учтено). Липогенез зависит не только от mTORC1: в печени мыши AKT стимулирует SREBP-1c и параллельным путём, независимым от mTORC1, через подавление INSIG2a (Yecies 2011).',
@@ -2354,9 +2358,10 @@ function signalLayer(s, cond) {
   L.push(`<g><circle cx="${lx + 22}" cy="${ly - 24}" r="10" fill="${rhebOn ? K.rh : '#E5E7EB'}" stroke="${K.rh}"/><text x="${lx + 22}" y="${ly - 21}" class="pp" style="font-size:6.5px;fill:${rhebOn ? '#fff' : '#334155'}">RHEB</text>
     <text x="${lx + 40}" y="${ly - 20}" class="tiny" fill="${K.rh}">${rhebOn ? 'GTP' : 'GDP'}</text></g>`);
   /* TSC2: на лизосоме при неактивной AKT, уходит при активной */
-  if (s.akt <= 1) L.push(`<g><rect x="${lx - 40}" y="${ly - 30}" width="30" height="14" rx="3" fill="#CBD5E1" stroke="#64748B"/><text x="${lx - 25}" y="${ly - 20}" class="pp" style="font-size:7px;fill:#334155">TSC2</text><text x="${lx - 25}" y="${ly - 36}" class="tiny" text-anchor="middle">GAP активен</text></g>`);
+  if (cond === 'tsc') { /* комплекса TSC нет */ }
+  else if (s.akt <= 1) L.push(`<g><rect x="${lx - 40}" y="${ly - 30}" width="30" height="14" rx="3" fill="#CBD5E1" stroke="#64748B"/><text x="${lx - 25}" y="${ly - 20}" class="pp" style="font-size:7px;fill:#334155">TSC2</text><text x="${lx - 25}" y="${ly - 36}" class="tiny" text-anchor="middle">GAP активен</text></g>`);
   else L.push(`<g opacity=".65"><rect x="${lx - 70}" y="${ly - 54}" width="30" height="14" rx="3" fill="#E2E8F0" stroke="#94A3B8"/><text x="${lx - 55}" y="${ly - 44}" class="pp" style="font-size:7px;fill:#64748B">TSC2</text><circle cx="${lx - 42}" cy="${ly - 52}" r="4" fill="${C.p}"/><text x="${lx-42}" y="${ly-49.5}" class="pp" style="font-size:6px">P</text><text x="${lx - 55}" y="${ly - 60}" class="tiny" text-anchor="middle">ушёл</text></g>`);
-  if (s.akt >= 2) L.push(arrow(392, 184, lx - 36, ly - 46, K.ak, 'inf'));
+  if (s.akt >= 2 && cond !== 'tsc') L.push(arrow(392, 184, lx - 36, ly - 46, K.ak, 'inf'));
   /* аминокислоты → Rag */
   L.push(`<g opacity="${recruited ? 1 : .35}"><path d="M150 330 h54" stroke="${K.mt}" stroke-width="2" marker-end="url(#infA)"/><text x="150" y="324" class="tiny" fill="${K.mt}">аминокислоты</text><text x="${lx - 30}" y="${ly + 28}" class="tiny" text-anchor="middle" fill="${K.mt}">Rag</text></g>`);
   /* mTORC1: на лизосоме если привлечён, иначе в цитоплазме (справа от лизосомы, не закрывая выходы) */
@@ -2375,7 +2380,7 @@ function signalLayer(s, cond) {
   L.push(`<g class="hot" data-ph="4" tabindex="0" role="button" aria-label="Выход: синтез белка: этап 4"><circle class="hl" cx="372" cy="238" r="15" fill="${s6on ? '#CCFBF1' : '#F1F5F9'}" stroke="${s6on ? K.s6 : '#94A3B8'}" stroke-width="2"/>
     <text x="372" y="242" class="tiny" text-anchor="middle" font-weight="700" fill="${s6on ? K.s6 : '#64748B'}">S6K</text>
     ${s6on ? `<circle cx="387" cy="229" r="5" fill="${C.p}"/><text x="387" y="232" class="pp">P</text>` : ''}
-    <text x="356" y="218" class="lbs" text-anchor="middle" fill="${s6on ? K.s6 : '#64748B'}">→ синтез белка</text><text x="372" y="258" class="tiny" text-anchor="middle" fill="${s6on ? K.s6 : '#64748B'}">4E-BP1</text></g>`);
+    <text x="356" y="218" class="lbs" text-anchor="middle" fill="${s6on ? K.s6 : '#64748B'}">→ синтез белка</text><text x="372" y="264" class="tiny" text-anchor="middle" fill="${s6on ? K.s6 : '#B91C1C'}">${s6on ? 'eIF4E свободен' : '4E-BP1 ⊣ eIF4E'}</text>${s6on ? `<text x="372" y="276" class="tiny" text-anchor="middle" fill="#64748B">4E-BP1-P выключен</text>` : ''}</g>`);
   /* выход 2: липогенез (SREBP-1c мРНК) — ниже лизосомы */
   const srOn = s.srebp >= 2;
   if (mtorOn) L.push(arrow(mpx + 10, mpy + 14, 310, 360, K.mt, 'inf'));
@@ -2400,7 +2405,7 @@ function nodeSVG(s, cond) {
   ${recruited ? '' : `<text x="236" y="92" class="tiny" text-anchor="middle" fill="${K.mt}">не привлечён</text>`}
   <circle cx="162" cy="96" r="9" fill="${s.rheb >= 2 ? K.rh : '#E5E7EB'}" stroke="${K.rh}"/><text x="162" y="99" class="pp" style="font-size:6px;fill:${s.rheb >= 2 ? '#fff' : '#334155'}">RHEB</text>
   <text x="178" y="86" class="tiny" fill="${K.rh}">${s.rheb >= 2 ? 'GTP' : 'GDP'}</text>
-  <path d="M30 70 h40" stroke="${K.ak}" stroke-width="2" marker-end="url(#infA)"/><text x="30" y="64" class="tiny" fill="${K.ak}">инсулин→AKT→TSC2</text>
+  <path d="M30 70 h40" stroke="${K.ak}" stroke-width="2" marker-end="url(#infA)"/><text x="30" y="64" class="tiny" fill="${K.ak}">${cond === 'tsc' ? 'инсулин→AKT · TSC нет' : 'инсулин→AKT ⊣ TSC2'}</text>
   <path d="M30 150 h40" stroke="${recruited ? K.mt : '#94A3B8'}" stroke-width="2" marker-end="url(#infA)"/><text x="30" y="166" class="tiny" fill="${recruited ? K.mt : '#94A3B8'}">аминокислоты→Rag</text>
   <path d="M210 150 C 190 150 180 140 170 128" fill="none" stroke="${K.am}" stroke-width="2" stroke-dasharray="3 3"/><path d="M172 134 l-9 -3 l3 9 z" fill="${K.am}"/><text x="214" y="154" class="tiny" fill="${K.am}">AMPK ⊣</text>
   ${m(188, s.mtor, K.mt, 'Активность mTORC1')}
@@ -2435,6 +2440,7 @@ Object.assign(SRC, {
   HattaCirillo2007: ['Hatta M., Cirillo L. A. 2007. Chromatin opening and stable perturbation of core histone:DNA contacts by FoxO1. J Biol Chem', '10.1074/jbc.M704735200'],
   Iurlaro2021: ['Iurlaro M. и др. 2021. Mammalian SWI/SNF continuously restores local accessibility to chromatin. Nat Genet', '10.1038/s41588-020-00768-w'],
   Hilton2015: ['Hilton I. B. и др. 2015. Epigenome editing by a CRISPR-Cas9-based acetyltransferase activates genes from promoters and enhancers. Nat Biotechnol', '10.1038/nbt.3199'],
+  Li2012: ['Li Z. и др. 2012. Foxa2 and H2A.Z mediate nucleosome depletion during embryonic stem cell differentiation. Cell', '10.1016/j.cell.2012.11.018'],
   Mizuguchi2004: ['Mizuguchi G. и др. 2004. ATP-driven exchange of histone H2AZ variant catalyzed by SWR1 chromatin remodeling complex. Science', '10.1126/science.1090701'],
   JinFelsenfeld2007: ['Jin C., Felsenfeld G. 2007. Nucleosome stability mediated by histone variants H3.3 and H2A.Z. Genes Dev', '10.1101/gad.1547707'],
   Buenrostro2013: ['Buenrostro J. D. и др. 2013. Transposition of native chromatin for fast and sensitive epigenomic profiling of open chromatin. Nat Methods', '10.1038/nmeth.2688'],
@@ -2504,10 +2510,10 @@ const PH = [
  {id: 'P5', short: 'Вариант H2A.Z', sig: 1, time: 'этап (без числа)',
   title: 'Обмен димера на H2A.Z–H2B меняет состав частицы',
   what: 'У границы NDR, образовавшейся на этапе 3, димер H2A–H2B заменяется на димер с вариантом H2A.Z. Меняется белковый состав нуклеосомы, а не последовательность ДНК.',
-  how: 'Обмен идёт с затратой АТФ (система типа SWR1/SRCAP). Это смена гистона целиком, а не модификация остатка; центр частицы при обмене может сохраняться.',
+  how: 'Обмен идёт с затратой АТФ (система типа SWR1/SRCAP). Это смена гистона целиком, а не модификация остатка; центр частицы при обмене может сохраняться. При дифференцировке эмбриональных стволовых клеток мыши H2A.Z вместе с Foxa2 участвует в освобождении участков ДНК от нуклеосом.',
   next: 'Совместное состояние участка облегчает транскрипцию гена-мишени.',
   exp: 'ChIP/CUT&RUN H2A.Z и общего H3; АТФ-зависимый обмен в реконструированной системе.',
-  st: 'F', src: ['Mizuguchi2004', 'JinFelsenfeld2007'],
+  st: 'F', src: ['Mizuguchi2004', 'JinFelsenfeld2007', 'Li2012'],
   concepts: ['C5.variants'], edges: ['E033'], route: ['seminar-5-route.html', 'Семинар 5 · варианты гистонов'], sem: ['seminar-5.html#q4', 'Семинар 5, вопрос 5.4'],
   win: ['дрожжи', 'АТФ-зависимый обмен H2A–H2B на H2A.Z–H2B охарактеризован для комплекса SWR1 у дрожжей (Mizuguchi 2004); у человека сходную реакцию ведут SRCAP/p400-системы.']},
  {id: 'P6', short: 'Транскрипция мишени', sig: 1, time: 'этап (без числа)',
@@ -2565,8 +2571,8 @@ const IV = {
     why: 'FoxA по-прежнему в ядре и связан с площадкой A, но не связывается с изменённым мотивом на площадке B. Именно этот участок не открывается: ни вытеснения H1, ни сдвига, ни метки, ни встраивания H2A.Z. Различие площадок задаёт последовательность мотива, а не остальная ДНК.',
     st: {foxaB: 'F', accB: 'V', shiftB: 'V', k27ac: 'V', h2az: 'V', nrna: 'V'}, src: ['Cirillo2002'],
     note: 'Связывание FoxA зависит от мотива (Cirillo 2002); отсутствие связывания при замене мотива именно на площадке B и отсутствие NDR и H2A.Z на этом участке — вывод для этой модели.',
-    mod: s => { s.foxaB = s.foxaB.map(() => 0); s.accB = s.accB.map(v => Math.min(v, 1)); s.shiftB = s.shiftB.map(() => 0);
-      s.k27ac = s.k27ac.map(v => Math.min(v, 1)); s.brd = s.brd.map(v => Math.min(v, 1)); s.h2az = s.h2az.map(() => 0); s.pol = s.pol.map(v => Math.min(v, 1)); s.nrna = s.nrna.map(v => Math.min(v, 1)); return s; }},
+    mod: s => { s.foxaB = s.foxaB.map(() => 0); s.h1 = s.h1.map(() => 3); s.accB = s.accB.map(v => Math.min(v, 1)); s.shiftB = s.shiftB.map(() => 0);
+      s.k27ac = s.k27ac.map(() => 0); s.brd = s.brd.map(() => 0); s.h2az = s.h2az.map(() => 0); s.pol = s.pol.map(v => Math.min(v, 1)); s.nrna = s.nrna.map(v => Math.min(v, 1)); return s; }},
   h2azko: {label: 'Нарушен обмен H2A.Z', short: 'нет H2A.Z',
     why: 'Путь включения H2A.Z (SWR1/SRCAP) выключен, вариант в частицу не встраивается. В модели доступность и транскрипция меняются мало: вариант не сводится к правилу «больше варианта — доступнее», его роль зависит от локуса и партнёров.',
     st: {h2az: 'F'}, src: ['Mizuguchi2004', 'JinFelsenfeld2007'],
@@ -2619,36 +2625,40 @@ const CLABEL = {'C5.nucleosome': 'Нуклеосома и доступность
 /* ---------- отрисовка поверх гепатоцита (локус в ядре) */
 const DX = 408, AY = 330, BX = 498;   /* ДНК-линия в ядре; A — линкер слева, B — нуклеосома справа */
 function nucleosome(x, y, shifted, col) {
-  const dx = shifted ? 16 : 0;
+  const dx = shifted ? 36 : 0;
   return `<g transform="translate(${x + dx} ${y})"><ellipse rx="17" ry="13" fill="#C7D2FE" stroke="${E.nucS}" stroke-width="1.6"/>
     <path d="M-17 0a17 13 0 0 1 34 0" fill="none" stroke="${E.nucS}" stroke-width="2" opacity=".6"/></g>`;
 }
 function signalLayer(s, cond) {
   const L = [];
   /* подпись локуса */
-  L.push(`<text x="${DX - 4}" y="${AY - 50}" class="lbs" fill="${E.foxa}" font-weight="600">энхансер печёночного гена</text>`);
+  L.push(`<text x="${DX - 4}" y="${AY - 60}" class="lbs" fill="${E.foxa}" font-weight="600">энхансер печёночного гена</text>`);
   /* ось ДНК внутри ядра */
   L.push(`<path d="M${DX} ${AY} H${BX + 68}" stroke="${E.dna}" stroke-width="3"/>`);
   /* площадка A: мотив в линкере */
   L.push(`<rect x="${DX + 20}" y="${AY - 6}" width="26" height="12" rx="2" fill="#99F6E4" stroke="${E.foxa}"/><text x="${DX + 33}" y="${AY + 26}" class="tiny" text-anchor="middle">мотив A · линкер</text>`);
-  /* нуклеосома на площадке B */
-  L.push(`<g class="hot" data-ph="3" tabindex="0" role="button" aria-label="Нуклеосома на площадке B: этап 3"><rect class="hl" x="${BX - 20}" y="${AY - 16}" width="${s.shiftB >= 2 ? 52 : 40}" height="32" rx="6" fill="transparent"/>${nucleosome(BX, AY, s.shiftB >= 2, E.nuc)}</g>`);
-  L.push(`<text x="${BX + (s.shiftB >= 2 ? 16 : 0)}" y="${AY + 40}" class="tiny" text-anchor="middle">мотив B · нуклеосома</text>`);
+  /* мотив B — участок ДНК на своём месте; нуклеосома сдвигается с него */
+  const sh = s.shiftB >= 2, nx = BX + (sh ? 36 : 0), altB = cond === 'motifB';
+  if (sh) L.push(`<rect x="${BX - 13}" y="${AY - 6}" width="26" height="12" rx="2" fill="#99F6E4" stroke="${E.foxa}"/>`);
+  L.push(`<g class="hot" data-ph="3" tabindex="0" role="button" aria-label="Нуклеосома на площадке B: этап 3"><rect class="hl" x="${nx - 20}" y="${AY - 16}" width="40" height="32" rx="6" fill="transparent"/>${nucleosome(BX, AY, sh, E.nuc)}${sh || altB ? '' : `<path d="M${BX - 13} ${AY - 8.4}a17 13 0 0 1 26 0" fill="none" stroke="${E.foxa}" stroke-width="4.5"/>`}</g>`);
+  if (sh) L.push(`<text x="${BX - 4}" y="${AY + 40}" class="tiny" text-anchor="middle">мотив B открыт</text><text x="${nx - 5}" y="${AY + 26}" class="tiny" text-anchor="middle">нуклеосома</text>`);
+  else L.push(`<text x="${BX}" y="${AY + 40}" class="tiny" text-anchor="middle">${altB ? 'мотив B изменён' : 'мотив B'} · нуклеосома</text>`);
   /* линкерный гистон H1 */
   if (s.h1 >= 2) L.push(`<circle cx="${BX - 22}" cy="${AY - 2}" r="6" fill="${E.h1}"/><text x="${BX - 22}" y="${AY + 1.5}" class="pp" style="font-size:7px">H1</text>`);
   /* FoxA на A */
   if (s.foxaA >= 1) L.push(`<g class="hot" data-ph="1" tabindex="0" role="button" aria-label="FoxA на площадке A: этап 1"><ellipse class="hl" cx="${DX + 33}" cy="${AY - 16}" rx="12" ry="9" fill="${E.foxa}"/><text x="${DX + 33}" y="${AY - 12.5}" class="pp" style="font-size:7.5px">FoxA</text></g>`);
   /* FoxA на B (пионер на нуклеосомной ДНК) */
-  if (s.foxaB >= 1) L.push(`<g class="hot" data-ph="2" tabindex="0" role="button" aria-label="FoxA на площадке B: этап 2"><ellipse class="hl" cx="${BX + (s.shiftB >= 2 ? 16 : 0)}" cy="${AY - 20}" rx="12" ry="9" fill="${E.foxa}" opacity="${s.foxaB >= 3 ? 1 : .75}"/><text x="${BX + (s.shiftB >= 2 ? 16 : 0)}" y="${AY - 16.5}" class="pp" style="font-size:7.5px">FoxA</text></g>`);
+  if (s.foxaB >= 1) L.push(`<g class="hot" data-ph="2" tabindex="0" role="button" aria-label="FoxA на площадке B: этап 2"><ellipse class="hl" cx="${BX}" cy="${AY - (sh ? 16 : 20)}" rx="12" ry="9" fill="${E.foxa}" opacity="${s.foxaB >= 3 ? 1 : .75}"/><text x="${BX}" y="${AY - (sh ? 12.5 : 16.5)}" class="pp" style="font-size:7.5px">FoxA</text></g>`);
   /* ремоделер SWI/SNF */
-  if (s.shiftB >= 1 && cond !== 'remodeli') L.push(`<g class="hot" data-ph="3" tabindex="0" role="button" aria-label="Ремоделер SWI/SNF: этап 3"><ellipse class="hl" cx="${BX - 2}" cy="${AY - 36}" rx="16" ry="11" fill="#FBCFE8" stroke="${E.rem}"/><text x="${BX - 2}" y="${AY - 32.5}" class="tiny" text-anchor="middle" fill="${E.rem}">SWI/SNF</text><circle cx="${BX + 12}" cy="${AY - 42}" r="4.6" fill="${C.p}"/><text x="${BX + 12}" y="${AY - 38.6}" class="pp">P</text></g>`);
+  if (s.shiftB >= 1 && cond !== 'remodeli') L.push(`<g class="hot" data-ph="3" tabindex="0" role="button" aria-label="Ремоделер SWI/SNF: этап 3"><ellipse class="hl" cx="${BX + 20}" cy="${AY - 38}" rx="18" ry="11" fill="#FBCFE8" stroke="${E.rem}"/><text x="${BX + 20}" y="${AY - 34.5}" class="tiny" text-anchor="middle" fill="${E.rem}">SWI/SNF</text><circle cx="${BX + 35}" cy="${AY - 45}" r="4.6" fill="${C.p}"/><text x="${BX + 35}" y="${AY - 41.6}" class="pp">P</text></g>`);
+  if (cond === 'remodeli' && s.foxaB >= 3) L.push(`<g><ellipse cx="${BX + 20}" cy="${AY - 40}" rx="18" ry="11" fill="#F1F5F9" stroke="#94A3B8" stroke-dasharray="3 2"/><text x="${BX + 20}" y="${AY - 36.5}" class="tiny" text-anchor="middle" fill="#64748B">SWI/SNF</text><circle cx="${BX + 35}" cy="${AY - 47}" r="4.6" fill="#334155"/></g>`);
   /* H3K27ac метка (название — в легенде и в боковой панели) */
   if (s.k27ac >= 1) { const o = [0, .4, .7, 1][s.k27ac];
-    L.push(`<g class="hot" data-ph="4" tabindex="0" role="button" aria-label="H3K27ac: этап 4" opacity="${o}"><rect class="hl" x="${BX + 28}" y="${AY - 20}" width="16" height="16" rx="3" fill="transparent"/><path d="M${BX + 30} ${AY - 8} v-10 h12 v6 h-12" fill="${E.ac}" stroke="${E.ac}"/><text x="${BX + 37}" y="${AY - 12}" class="pp" style="font-size:7px">ac</text></g>`); }
+    L.push(`<g class="hot" data-ph="4" tabindex="0" role="button" aria-label="H3K27ac: этап 4" opacity="${o}"><rect class="hl" x="${nx + 12}" y="${AY - 20}" width="16" height="16" rx="3" fill="transparent"/><path d="M${nx + 14} ${AY - 8} v-10 h12 v6 h-12" fill="${E.ac}" stroke="${E.ac}"/><text x="${nx + 21}" y="${AY - 12}" class="pp" style="font-size:7px">ac</text></g>`); }
   /* белок-эффектор с бромодоменом (распознаёт метку) */
-  if (s.brd >= 2) L.push(`<ellipse cx="${BX + 37}" cy="${AY - 28}" rx="11" ry="8" fill="#EDE9FE" stroke="${E.brd}"/><text x="${BX + 37}" y="${AY - 25}" class="tiny" text-anchor="middle" fill="${E.brd}">BRD</text>`);
+  if (s.brd >= 2) L.push(`<ellipse cx="${nx + 23}" cy="${AY - 28}" rx="11" ry="8" fill="#EDE9FE" stroke="${E.brd}"/><text x="${nx + 23}" y="${AY - 25}" class="tiny" text-anchor="middle" fill="${E.brd}">BRD</text>`);
   /* вариант H2A.Z */
-  if (s.h2az >= 1) L.push(`<g class="hot" data-ph="5" tabindex="0" role="button" aria-label="Вариант H2A.Z: этап 5"><circle class="hl" cx="${BX - 44}" cy="${AY - 18}" r="9" fill="${E.zz}"/><text x="${BX - 44}" y="${AY - 15}" class="pp" style="font-size:6.5px">H2A.Z</text></g>`);
+  if (s.h2az >= 1) L.push(`<g class="hot" data-ph="5" tabindex="0" role="button" aria-label="Вариант H2A.Z: этап 5"><circle class="hl" cx="${nx - 3}" cy="${AY + 2}" r="10" fill="${E.zz}"/><text x="${nx - 3}" y="${AY + 4.5}" class="pp" style="font-size:6.5px">H2A.Z</text></g>`);
   /* промотор гена-мишени и РНК */
   const prx = BX + 96;
   L.push(`<g class="hot" data-ph="6" tabindex="0" role="button" aria-label="Промотор гена-мишени: этап 6"><rect class="hl" x="${prx - 16}" y="${AY - 8}" width="34" height="16" rx="3" fill="#fff" stroke="${E.dna}" stroke-width="1.4"/><text x="${prx + 1}" y="${AY + 4}" class="tiny" text-anchor="middle" font-weight="700">ген</text></g>`);
@@ -2656,7 +2666,7 @@ function signalLayer(s, cond) {
   for (let i = 0; i < s.nrna; i++) L.push(`<path d="M${prx + 12 + i * 4} ${AY - 12 - i * 3} q8 -16 2 -30 t-8 -26" fill="none" stroke="${E.rna}" stroke-width="2.2"/>`);
   if (s.nrna > 0) L.push(`<text x="${prx + 2}" y="${AY + 24}" class="tiny" text-anchor="middle" fill="${E.rna}">новая РНК</text>`);
   /* облегчающая стрелка энхансер → промотор */
-  if (s.pol >= 1) L.push(arrow(BX + 30, AY - 46, prx - 6, AY - 26, E.pol, 'inf'));
+  if (s.pol >= 1) L.push(arrow(BX + 50, AY - 48, prx - 8, AY - 30, E.pol, 'inf'));
   return L.join('');
 }
 function meterLocus(x, y, lv, col, label) { return meter(x, y, lv, col, label); }
@@ -2669,13 +2679,14 @@ function zoomSVG(s, cond) {
    <text x="12" y="40" class="lbs">взаимное расположение условное</text>
    <line x1="10" y1="110" x2="320" y2="110" stroke="${E.dna}" stroke-width="3"/>
    <rect x="46" y="104" width="26" height="12" fill="#99F6E4" stroke="${E.foxa}"/><text x="59" y="134" class="tiny" text-anchor="middle">мотив A · линкер</text>
-   <g transform="translate(${shifted ? 214 : 198} 110)"><ellipse rx="22" ry="17" fill="#C7D2FE" stroke="${E.nucS}" stroke-width="1.8"/></g>
-   <text x="206" y="146" class="tiny" text-anchor="middle">мотив B · нуклеосома${shifted ? ' (сдвинута)' : ''}</text>
+   ${shifted ? `<rect x="185" y="104" width="26" height="12" fill="#99F6E4" stroke="${E.foxa}"/>` : ''}
+   <g transform="translate(${shifted ? 250 : 198} 110)"><ellipse rx="22" ry="17" fill="#C7D2FE" stroke="${E.nucS}" stroke-width="1.8"/>${shifted || cond === 'motifB' ? '' : `<path d="M-15 -12.4a22 17 0 0 1 30 0" fill="none" stroke="${E.foxa}" stroke-width="5"/>`}</g>
+   ${shifted ? '<text x="186" y="134" class="tiny" text-anchor="middle">мотив B открыт</text><text x="258" y="150" class="tiny" text-anchor="middle">нуклеосома сдвинута</text>' : `<text x="206" y="146" class="tiny" text-anchor="middle">${cond === 'motifB' ? 'мотив B изменён' : 'мотив B'} · нуклеосома</text>`}
    ${s.h1 >= 2 ? `<circle cx="176" cy="112" r="7" fill="${E.h1}"/><text x="176" y="115.5" class="pp" style="font-size:7px">H1</text>` : ''}
    <g class="fade" opacity="${op(s.foxaA)}"><ellipse cx="59" cy="88" rx="15" ry="11" fill="${E.foxa}"/><text x="59" y="92" class="pp" style="font-size:8px">FoxA</text></g>
-   <g class="fade" opacity="${op(s.foxaB)}"><ellipse cx="${shifted ? 214 : 198}" cy="84" rx="15" ry="11" fill="${E.foxa}"/><text x="${shifted ? 214 : 198}" y="88" class="pp" style="font-size:8px">FoxA</text></g>
-   ${s.k27ac >= 1 ? `<g opacity="${op(s.k27ac)}"><path d="M250 100 v-12 h14 v7 h-14" fill="${E.ac}" stroke="${E.ac}"/><text x="257" y="95" class="pp" style="font-size:7px">ac</text></g><text x="318" y="92" class="tiny" text-anchor="end" fill="${E.ac}">H3K27ac</text>` : ''}
-   ${s.h2az >= 1 ? `<circle cx="${shifted ? 180 : 164}" cy="96" r="8" fill="${E.zz}"/><text x="${shifted ? 180 : 164}" y="99" class="pp" style="font-size:6px">Z</text>` : ''}
+   <g class="fade" opacity="${op(s.foxaB)}"><ellipse cx="198" cy="${shifted ? 90 : 82}" rx="15" ry="11" fill="${E.foxa}"/><text x="198" y="${shifted ? 94 : 86}" class="pp" style="font-size:8px">FoxA</text></g>
+   ${s.k27ac >= 1 ? `<g opacity="${op(s.k27ac)}"><path d="M${shifted ? 268 : 216} 100 v-12 h14 v7 h-14" fill="${E.ac}" stroke="${E.ac}"/><text x="${shifted ? 275 : 223}" y="95" class="pp" style="font-size:7px">ac</text></g><text x="318" y="80" class="tiny" text-anchor="end" fill="${E.ac}">H3K27ac</text>` : ''}
+   ${s.h2az >= 1 ? `<circle cx="${shifted ? 247 : 195}" cy="112" r="10" fill="${E.zz}"/><text x="${shifted ? 247 : 195}" y="114.5" class="pp" style="font-size:6.5px">H2A.Z</text>` : ''}
    ${meterLocus(12, 172, s.accA, '#1D4ED8', 'Доступность A')}
    ${meterLocus(12, 192, s.accB, '#1D4ED8', 'Доступность B')}
    ${meterLocus(12, 212, s.k27ac, E.ac, 'H3K27ac')}
@@ -2700,6 +2711,7 @@ return {id: 'S07', order: 9, title: 'почему меняется именно 
 /* S08: гепатоцит, память ответа. Однократная активация CAR → стойкие метки на локусе Cyp2B10 →
    усиленный ответ на повторный сигнал. Научный паспорт: science/S08_passport.md */
 Object.assign(SRC, {
+  Lee2006asc: ['Lee S. и др. 2006. Coactivator as a target gene specificity determinant for histone H3 lysine 4 methyltransferases. PNAS', '10.1073/pnas.0607313103'],
   Chen2012: ['Chen W.-D. и др. 2012. Neonatal activation of the nuclear receptor CAR results in epigenetic memory and permanent change of drug metabolism in mouse liver. Hepatology', '10.1002/hep.25766'],
   Thomassin2001: ['Thomassin H., Flavin M., Espinás M. L., Grange T. 2001. Glucocorticoid-induced DNA demethylation and gene memory during development. EMBO J', '10.1093/emboj/20.8.1974'],
   Foster2007: ['Foster S. L., Hargreaves D. C., Medzhitov R. 2007. Gene-specific control of inflammation by TLR-induced chromatin modifications. Nature', '10.1038/nature05836'],
@@ -2734,10 +2746,10 @@ const PH = [
  {id: 'P1', short: 'Первое воздействие', sig: 1, time: 'этап (без числа)',
   title: 'Лиганд активирует CAR, метки на локусе переключаются',
   what: 'Лиганд активирует рецептор CAR; на локусе Cyp2B10 растёт активная метка H3K4me3 и убывает репрессивная H3K9me3, синтез РНК Cyp2B10 растёт.',
-  how: 'Активный CAR привлекает коактиватор ASC-2 (метилтрансфераза H3K4) и деметилазу H3K9 JMJD2d; они перестраивают метки, метилирование ДНК не меняется. В исходной работе первое воздействие сделано у новорождённых мышей, повторное — во взрослой печени; перенос на взрослый гепатоцит как первое воздействие здесь допускается (М).',
+  how: 'Активный CAR привлекает коактиватор ASC-2 и деметилазу H3K9 JMJD2d. ASC-2 сам не метилирует гистоны: он приводит к локусу метилтрансферазы H3K4 — MLL3 и MLL4. Так перестраиваются метки, метилирование ДНК не меняется. В исходной работе первое воздействие сделано у новорождённых мышей, повторное — во взрослой печени; перенос на взрослый гепатоцит как первое воздействие здесь допускается (М).',
   next: 'Сами по себе метки меняют доступность хроматина, но их причинную роль показывают введением или удалением метки, а не её наличием.',
   exp: 'ChIP H3K4me3, H3K9me3 и ASC-2/JMJD2d на локусе; новая РНК Cyp2B10.',
-  st: 'F', src: ['Chen2012'],
+  st: 'F', src: ['Chen2012', 'Lee2006asc'],
   concepts: ['C5.marks'], edges: ['E034'], route: ['seminar-5-route.html', 'Семинар 5 · модификации гистонов'], sem: ['seminar-5.html#q3', 'Семинар 5, вопрос 5.3']},
  {id: 'P2', short: 'Сигнал снят', sig: 0, time: 'этап (без числа)',
   title: 'Сигнал снят: обратимая часть ответа ослабевает',
@@ -2751,7 +2763,7 @@ const PH = [
   title: 'Пауза: активная метка и синтез сохраняются',
   what: 'В покоящихся гепатоцитах без лиганда активная метка H3K4me3 остаётся высокой, H3K9me3 — низкой, а базовый синтез Cyp2B10 выше, чем в наивных клетках.',
   how: 'Сохранение связывают с фермент­ами, поддерживающими активную метку; в отсутствие сигнала состояние локуса не возвращается к исходному.',
-  next: 'Сохранившаяся метка — ещё не доказанный носитель памяти: нужно удалить фермент метки и проверить ответ на повторный стимул.',
+  next: 'Сохранившаяся метка — ещё не доказанный носитель памяти: нужно выключить белки, которые её ставят, и проверить ответ на повторный стимул.',
   exp: 'Через длительное время после снятия сигнала измерить ChIP H3K4me3/H3K9me3 и новую РНК Cyp2B10 в сравнении с наивными клетками того же возраста.',
   st: 'F', src: ['Chen2012'],
   concepts: ['C6.memory'], edges: [], route: ['seminar-6-route.html#ns-memory', 'Семинар 6 · сохранение состояния после сигнала'], sem: ['seminar-6.html#q4', 'Семинар 6, вопрос 6.4']},
@@ -2767,7 +2779,7 @@ const PH = [
   title: 'Повторный стимул: ответ сильнее, чем у наивных',
   what: 'На повторную низкую дозу лиганда клетки с первым воздействием отвечают сильнее, чем наивный контроль того же возраста: синтез Cyp2B10 выше.',
   how: 'На локусе уже есть активная метка и меньше репрессивной, поэтому тот же лиганд при низкой дозе даёт более сильный ответ. У наивных клеток такого подготовленного состояния нет.',
-  next: 'Это и есть изменённый ответ на повторный сигнал — память. Вывод допустим только при сравнении с наивным контролем, а носитель подтверждают удалением фермента метки.',
+  next: 'Это и есть изменённый ответ на повторный сигнал — память. Вывод допустим только при сравнении с наивным контролем, а вклад белков, которые ставят метку, проверяют их выключением.',
   exp: 'Дать обеим группам одинаковую низкую дозу лиганда и сравнить синтез Cyp2B10; наивные клетки — обязательный контроль.',
   st: 'F', src: ['Chen2012', 'Foster2007'],
   concepts: ['C6.memory', 'C5.marks'], edges: ['E047'], route: ['seminar-6-route.html#ns-repeat-response', 'Семинар 6 · почему повторный ответ меняется'], sem: ['seminar-6.html#q4', 'Семинар 6, вопрос 6.4']}
@@ -2780,7 +2792,7 @@ const VARS = {
 };
 const TRACKVARS = ['k4', 'k9', 'enz', 'nrna', 'mrna', 'car', 'meth', 'div'];
 const CTL = {
-  lig:  [0,3,0,0,0,1], car:  [0,3,0,0,0,2], k9:   [3,1,1,1,1,1], k4:   [0,1,2,2,2,3], enz:  [0,2,2,2,2,3],
+  lig:  [0,3,0,0,0,1], car:  [0,3,0,0,0,2], k9:   [3,1,1,1,1,1], k4:   [0,2,2,2,2,3], enz:  [0,2,2,2,2,3],
   meth: [1,1,1,1,1,1], nrna: [0,2,1,1,1,3], mrna: [0,1,2,1,1,2], div:  [0,0,0,0,2,2]
 };
 /* воздействия: функция меняет копию контроля; st — статус каждой изменённой величины */
@@ -2796,15 +2808,15 @@ const IV = {
     why: 'Лиганд остаётся в среде всё время, поэтому CAR активна, а синтез Cyp2B10 остаётся высоким на всех этапах. Это длительный ответ на продолжающийся сигнал, а не память: после настоящей отмывки он упал бы.',
     st: {lig: 'F', car: 'F', nrna: 'F', k4: 'F'}, src: ['Chen2012'],
     note: 'Острая индукция Cyp2B10 при наличии лиганда — Chen 2012. Длительная активность сигнала сама по себе памяти не доказывает.',
-    mod: s => { s.lig = [0,3,3,3,3,3]; s.car = [0,3,3,3,3,3]; s.k4 = [0,1,2,3,3,3]; s.enz = [0,2,3,3,3,3];
+    mod: s => { s.lig = [0,3,3,3,3,3]; s.car = [0,3,3,3,3,3]; s.k4 = [0,2,2,3,3,3]; s.enz = [0,2,3,3,3,3];
       s.nrna = [0,2,3,3,3,3]; s.mrna = [0,1,2,3,3,3]; return s; }},
   leftover: {label: 'Остаток лиганда в среде', short: 'остаток реагента',
     why: 'Отмывка была неполной: в среде остался низкий уровень лиганда. CAR частично активна, и повышенный синтез сохраняется из-за остатка реагента. Внешне это похоже на память, хотя сигнал фактически не снят.',
     st: {lig: 'M', car: 'V', nrna: 'V'}, src: ['Chen2012'],
     note: 'Остаток реагента может имитировать память; его ограничивают отмывкой, покоем и измерением лиганда в среде.',
     mod: s => { s.lig = [0,3,1,1,1,1]; s.car = [0,3,1,1,1,2]; s.nrna = [0,2,2,2,2,3]; s.mrna = [0,1,2,2,2,3]; return s; }},
-  koenz: {label: 'Нокдаун ASC-2/JMJD2d', short: 'нет фермента метки',
-    why: 'Фермент, который устанавливает активную метку H3K4me3 и снимает H3K9me3, выключен. Метка не устанавливается и не поддерживается, и усиленный ответ на повторный стимул не возникает. Значит, метка причинно необходима для памяти.',
+  koenz: {label: 'Нокдаун ASC-2/JMJD2d', short: 'нет ASC-2/JMJD2d',
+    why: 'Выключен ASC-2, который привлекает метилтрансферазы H3K4, или деметилаза H3K9 JMJD2d. Активная метка H3K4me3 не устанавливается и не поддерживается, и усиленный ответ на повторный стимул не возникает. Для памяти нужны ASC-2 и JMJD2d; роль самой метки этот опыт не отделяет.',
     st: {enz: 'F', k4: 'F', k9: 'V', nrna: 'V'}, src: ['Chen2012'],
     note: 'Нокдаун ASC-2 или JMJD2d подавлял индукцию CYP2B6 (аналог Cyp2B10) и восстанавливал репрессивное состояние (Chen 2012, siRNA в HepG2 с введённой CAR).',
     win: ['HepG2 (гепатома)', 'Нокдаун фермента выполнен в клетках HepG2 с введённой CAR на человеческом гене CYP2B6 (аналог Cyp2b10), а не в первичном гепатоците; перенос на гепатоцит — учебное допущение.'],
@@ -2816,7 +2828,7 @@ const METH = {
   mrna:     {l: 'Суммарная мРНК Cyp2B10 (ОТ-ПЦР)', kind: 'rna', v: 'mrna', q: 'Сколько мРНК в клетке сейчас?', lim: 'Зависит от синтеза и распада; отстаёт от изменения синтеза.'},
   chip_k4:  {l: 'ChIP: H3K4me3 на локусе', kind: 'chip', v: 'k4', q: 'Есть ли активная метка на Cyp2B10?', lim: 'Относительное обогащение на участке; наличие метки — ещё не доказанный носитель памяти.'},
   chip_k9:  {l: 'ChIP: H3K9me3 на локусе', kind: 'chip', v: 'k9', q: 'Сохранилась ли репрессивная метка?', lim: 'Относительное обогащение; не показывает синтез РНК.'},
-  chip_enz: {l: 'ChIP: ASC-2/JMJD2d на локусе', kind: 'chip', v: 'enz', q: 'Связан ли фермент активной метки?', lim: 'Связывание фермента не равно его активности и не доказывает роль в памяти.'},
+  chip_enz: {l: 'ChIP: ASC-2/JMJD2d на локусе', kind: 'chip', v: 'enz', q: 'Связаны ли с локусом ASC-2 и JMJD2d?', lim: 'Связывание белка не равно его активности и не доказывает роль в памяти.'},
   chip_car: {l: 'ChIP: активная CAR на локусе', kind: 'chip', v: 'car', q: 'Работает ли сейчас сигнал через CAR?', lim: 'Показывает текущую активность сигнала, а не сохранённое состояние.'},
   lig_env:  {l: 'Лиганд CAR в среде (масс-спектр.)', kind: 'bar', v: 'lig', scheme: 'dose', ylab: 'лиганд в среде', col: '#B45309', q: 'Остался ли лиганд в среде?', lim: 'Отличает продолжающийся сигнал и остаток реагента от состояния без сигнала.'},
   bisulf:   {l: 'Метилирование ДНК промотора (бисульфит)', kind: 'bar', v: 'meth', scheme: 'S08bisulf', ylab: 'доля метилированных CpG', col: '#111827', q: 'Изменилось ли метилирование ДНК?', lim: 'В этом примере метилирование ДНК не меняется; у другого гена носителем может быть именно оно.'}
@@ -2828,7 +2840,7 @@ const TASKS = {
     lanes: [['Наивный контроль', 'naive', 3], ['Образец', '*', 3]],
     causes: {ctl: 'Истинная память: активная метка сохранилась, лиганда нет', leftover: 'В среде остался лиганд (неполная отмывка)', sustained: 'Отмывки не было: сигнал продолжается'},
     meth: ['newrna', 'lig_env', 'chip_car', 'chip_k4'],
-    check: {ctl: 'Удалить фермент активной метки (нокдаун ASC-2/JMJD2d): если без него усиленный ответ и H3K4me3 не восстанавливаются, метка причинно связана с памятью (показано в HepG2 с CAR — Chen 2012). Лиганда в среде и активной CAR при этом нет.',
+    check: {ctl: 'Выключить ASC-2 или JMJD2d: если без них усиленный ответ и H3K4me3 не восстанавливаются, эти белки нужны для памяти (показано в HepG2 с CAR — Chen 2012). Роль самой метки такой опыт не отделяет. Лиганда в среде и активной CAR при этом нет.',
       leftover: 'Измерить лиганд в среде и активную CAR: при остатке реагента оба выше нуля. Полная отмывка и новый покой снимают повышенный синтез.',
       sustained: 'Измерить лиганд в среде: при продолжающемся сигнале он высокий. После настоящей отмывки синтез падает до уровня сохранённого состояния или ниже.'}}
 };
@@ -2933,6 +2945,7 @@ Object.assign(SRC, {
   Rizzuto1998: ['Rizzuto R. и др. 1998. Close contacts with the endoplasmic reticulum as determinants of mitochondrial Ca²⁺ responses. Science', '10.1126/science.280.5370.1763'],
   Kirichok2004: ['Kirichok Y., Krapivinsky G., Clapham D. E. 2004. The mitochondrial calcium uniporter is a highly selective ion channel. Nature', '10.1038/nature02246'],
   Baughman2011: ['Baughman J. M. и др. 2011. Integrative genomics identifies MCU as an essential component of the mitochondrial calcium uniporter. Nature', '10.1038/nature10234'],
+  Das2012: ['Das S. и др. 2012. Mitochondrial morphology and dynamics in hepatocytes from normal and ethanol-fed rats. Pflugers Arch', '10.1007/s00424-012-1100-4'],
   Csordas2013: ['Csordás G. и др. 2013. MICU1 controls both the threshold and cooperative activation of the mitochondrial Ca²⁺ uniporter. Cell Metab', '10.1016/j.cmet.2013.04.020'],
   Denton2009: ['Denton R. M. 2009. Regulation of mitochondrial dehydrogenases by calcium ions. Biochim Biophys Acta', '10.1016/j.bbabio.2009.01.005'],
   RizzutoPozzan2006: ['Rizzuto R., Pozzan T. 2006. Microdomains of intracellular Ca²⁺: molecular determinants and functional consequences. Physiol Rev', '10.1152/physrev.00004.2005'],
@@ -2978,8 +2991,8 @@ Object.assign(MSCHEME, {
     <defs><marker id="ea" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs></svg>`,
   s_morph: `<svg viewBox="0 0 320 96"><style>.t{font:11px 'Golos Text',sans-serif;fill:#334155}</style>
     <text x="10" y="16" class="t">снимок сети: длина и связность митохондрий</text>
-    <g stroke="#B4806A" fill="#E9D3C2"><ellipse cx="60" cy="48" rx="46" ry="9"/></g><text x="60" y="76" class="t" text-anchor="middle">трубчатая</text>
-    <g stroke="#B4806A" fill="#E9D3C2"><ellipse cx="180" cy="42" rx="12" ry="7"/><ellipse cx="210" cy="54" rx="12" ry="7"/><ellipse cx="238" cy="44" rx="12" ry="7"/><ellipse cx="258" cy="56" rx="12" ry="7"/></g><text x="220" y="76" class="t" text-anchor="middle">фрагментированная</text>
+    <g stroke="#B4806A" fill="#E9D3C2"><ellipse cx="60" cy="48" rx="46" ry="9"/></g><text x="60" y="76" class="t" text-anchor="middle">длинная</text>
+    <g stroke="#B4806A" fill="#E9D3C2"><ellipse cx="180" cy="42" rx="12" ry="7"/><ellipse cx="210" cy="54" rx="12" ry="7"/><ellipse cx="238" cy="44" rx="12" ry="7"/><ellipse cx="258" cy="56" rx="12" ry="7"/></g><text x="220" y="76" class="t" text-anchor="middle">мелкие фрагменты</text>
     <text x="160" y="92" class="t" text-anchor="middle">одна и та же картина — при разных механизмах</text></svg>`
 });
 SC.S09 = (() => {
@@ -2988,14 +3001,14 @@ const PH = [
  {id: 'P0', short: 'Покой', sig: 0, time: 'до гормона',
   title: 'Покой: Ca²⁺ низкий, депо полно, слияние и деление уравновешены',
   what: 'В покое свободный Ca²⁺ в цитозоле низкий, в просвете ЭПР — высокий, в матриксе митохондрии — низкий. Канал MCU почти закрыт: регулятор MICU1 удерживает его при низком Ca²⁺.',
-  how: 'Насосы SERCA и кальциевые насосы мембраны поддерживают эти различия. Контакты ЭПР с митохондриями уже существуют; сеть митохондрий трубчатая — равновесие слияния и деления.',
+  how: 'Насосы SERCA и кальциевые насосы мембраны поддерживают эти различия. Контакты ЭПР с митохондриями уже существуют; митохондрии гепатоцита в основном короткие и отдельные, их длину задаёт равновесие слияния и деления.',
   next: 'Нужен сигнал, который выпустит Ca²⁺ из депо ЭПР.',
   exp: 'Сенсоры Ca²⁺ в цитозоле, ЭПР и матриксе; электронная микроскопия контактов; прижизненная съёмка сети.',
-  st: 'F', src: ['Woods1986', 'Csordas2013', 'Rizzuto1998'],
+  st: 'F', src: ['Woods1986', 'Csordas2013', 'Rizzuto1998', 'Das2012'],
   concepts: ['C1.compartment', 'C2.network'], edges: ['E064'], route: ['seminar-1-route.html#ns-compartment', 'Семинар 1 · компартмент и условия'], sem: ['seminar-1.html#q1', 'Семинар 1, вопрос 1.1']},
  {id: 'P1', short: 'Вазопрессин у рецептора', sig: 1, time: 'секунды',
   title: 'Вазопрессин связывается с рецептором',
-  what: 'Вазопрессин из крови синусоида связывается со своим рецептором на синусоидальной поверхности гепатоцита. Рецептор активирует фосфолипазу C.',
+  what: 'Вазопрессин из крови синусоида связывается со своим рецептором на синусоидальной поверхности гепатоцита. Рецептор через белок Gq активирует фосфолипазу C.',
   how: 'Фосфолипаза C расщепляет мембранный липид PIP₂ на IP₃ и диацилглицерол: в гепатоцитах крысы после вазопрессина PIP₂ быстро убывает, а IP₃ накапливается. IP₃ — растворимый посредник.',
   next: 'IP₃ достигает рецепторов на мембране ЭПР.',
   exp: 'Метка инозитола: убыль PIP₂ и накопление IP₃ после добавления гормона.',
@@ -3048,7 +3061,7 @@ const PH = [
 const VARS = {
   vp: 'Вазопрессин у рецептора', ip3: 'IP₃ в цитозоле', erca: 'Ca²⁺ в просвете ЭПР', cyca: 'Свободный Ca²⁺ в цитозоле',
   mdca: 'Ca²⁺ в микродомене контакта', contacts: 'Площадь контактов ЭПР–митохондрия', dpsi: 'Потенциал митохондрии Δψ',
-  mca: 'Свободный Ca²⁺ в матриксе', ndh: 'NAD(P)H в матриксе', netw: 'Длина сети митохондрий',
+  mca: 'Свободный Ca²⁺ в матриксе', ndh: 'NAD(P)H в матриксе', netw: 'Длина митохондрий',
   opal: 'Длинная форма OPA1 (L-OPA1)', mfn: 'Митофузин 2'
 };
 const TRACKVARS = ['cyca', 'mdca', 'mca', 'ndh', 'dpsi', 'erca', 'contacts', 'netw'];
@@ -3130,12 +3143,12 @@ const TASKS = {
     check: {xest: 'Убрать блокатор IP₃R и снова дать гормон: возвращаются колебания цитозольного Ca²⁺, микродомен и подъём Ca²⁺ в матриксе (предсказание).',
       mcu: 'Вернуть MCU (экспрессия, устойчивая к нокдауну): при тех же колебаниях цитозольного Ca²⁺ восстанавливается захват в матрикс (по Baughman 2011).',
       cccp: 'Убрать протонофор: Δψ восстанавливается, и захват Ca²⁺ в матрикс возвращается при сохранном микродомене (предсказание).'}},
-  T2: {title: 'Сеть митохондрий фрагментирована', phase: 0,
-    obs: 'На снимке сеть митохондрий в образце короче и разрозненнее обычной. Усилено деление или ослаблено слияние?',
+  T2: {title: 'Митохондрии мельче обычного', phase: 0,
+    obs: 'На снимке митохондрии в образце короче и мельче, чем в контроле. Усилено деление или ослаблено слияние?',
     lanes: [['Контроль', 'ctl', 0], ['Образец', '*', 0]],
     meth: ['morph', 'evt_fus', 'evt_fis', 'blot_opa', 'blot_mfn', 'tmrm'],
     causes: {mfn2: 'Ослаблено слияние: нет митофузина 2', cccp: 'Слияние внутренних мембран остановлено потерей Δψ (протеаза OMA1 расщепила L-OPA1)', drpup: 'Усилено деление при сохранном слиянии'},
-    check: {mfn2: 'Вернуть митофузин 2: частота событий слияния и трубчатая сеть восстанавливаются (предсказание).',
+    check: {mfn2: 'Вернуть митофузин 2: частота событий слияния и обычная длина митохондрий восстанавливаются (предсказание).',
       cccp: 'Убрать протонофор: Δψ и длинная форма OPA1 восстанавливаются, слияние возобновляется (по Head 2009).',
       drpup: 'Подавить деление (меньше активной DRP1): события деления снижаются, сеть удлиняется; при этом слияние как в контроле.'}}
 };
@@ -3165,17 +3178,17 @@ function signalLayer(s, cond) {
     <rect class="hl" x="${RCPT[0] - 16}" y="64" width="32" height="40" fill="transparent" stroke="none"/>
     <path d="M${RCPT[0] - 7} 72 v30 M${RCPT[0] + 7} 72 v30" stroke="${rc}" stroke-width="5" stroke-linecap="round"/>
     <path d="M${RCPT[0] - 7} 76 q7 -9 14 0" fill="none" stroke="${rc}" stroke-width="3"/>
-    <text x="${RCPT[0] - 20}" y="112" class="lbs" fill="${rc}" text-anchor="end">рецептор вазопрессина</text></g>`);
+    <text x="${RCPT[0] - 20}" y="116" class="lbs" fill="${rc}" text-anchor="end">рецептор вазопрессина</text></g>`);
   /* фосфолипаза C и IP₃ */
-  if (on) { L.push(`<ellipse cx="${RCPT[0]}" cy="118" rx="16" ry="8" fill="#93C5FD" stroke="${C.sig}"/><text x="${RCPT[0]}" y="121.5" class="tiny" text-anchor="middle">PLC</text>`);
-    if (s.ip3 >= 2) { L.push(arrow(RCPT[0] + 8, 126, ERX - 4, ERY - 18, C.sig, 'inf'));
+  if (on) { L.push(`<ellipse cx="${RCPT[0] - 6}" cy="112" rx="10" ry="7" fill="#E0E7FF" stroke="#6366F1"/><text x="${RCPT[0] - 6}" y="115" class="tiny" text-anchor="middle">Gq</text><ellipse cx="${RCPT[0] + 20}" cy="112" rx="16" ry="8" fill="#93C5FD" stroke="${C.sig}"/><text x="${RCPT[0] + 20}" y="115.5" class="tiny" text-anchor="middle">PLC</text>`);
+    if (s.ip3 >= 2) { L.push(`<path d="M${RCPT[0] + 14} 124 C 510 160, 560 164, 604 163 C 632 163, 648 172, ${GAP[0]} ${ERY - 22}" fill="none" stroke="${C.sig}" stroke-width="2" marker-end="url(#infA)"/>`);
       L.push(`<text x="512" y="140" class="lbs" fill="${C.sig}">IP₃</text>`); } }
   /* ЭПР-депо с Ca²⁺ (локальный просвет на дуге ЭПР анатомии) */
   L.push(`<g class="hot" data-ph="2" tabindex="0" role="button" aria-label="Выход Ca²⁺ из ЭПР: этап 2">
     <path class="hl" d="M608 184 q34 -6 42 30 q4 20 -14 30" fill="transparent" stroke="none"/>
     <path d="M610 188 q34 -4 40 26" fill="none" stroke="${C.er}" stroke-width="7" stroke-linecap="round"/>
     ${caDots(626, 196, s.erca >= 2 ? 3 : 1, 3, CA)}
-    <rect x="${ERX - 3}" y="${ERY - 7}" width="6" height="14" fill="${s.ip3 >= 2 ? C.sig : '#94A3B8'}"/></g>`);
+    <rect x="${ERX - 3}" y="${ERY - 7}" width="6" height="14" fill="${s.ip3 >= 2 && cond !== 'xest' ? C.sig : '#94A3B8'}"/>${cond === 'xest' ? `<circle cx="${ERX + 7}" cy="${ERY}" r="4.4" fill="#334155"/>` : ''}</g>`);
   if (s.mdca >= 1) L.push(`<path d="M${ERX + 6} ${ERY} L${GAP[0] - 6} ${ERY}" fill="none" stroke="${CA}" stroke-width="2" stroke-dasharray="3 3" marker-end="url(#S09-ca)"/>`);
   /* зазор-контакт и микродомен */
   L.push(`<g class="hot" data-ph="3" tabindex="0" role="button" aria-label="Микродомен на контакте: этап 3">
@@ -3197,11 +3210,11 @@ function signalLayer(s, cond) {
     ${s.ndh >= 2 ? `<text x="684" y="152" class="tiny" fill="${C.y1433}">NAD(P)H ↑</text>` : ''}</g>`);
   /* сеть митохондрий (отдельный показатель, свободный участок над ядром) */
   const frag = s.netw <= 1;
-  let net = `<text x="300" y="138" class="lbs" fill="${C.mitoS}">сеть митохондрий</text>`;
+  let net = `<text x="300" y="138" class="lbs" fill="${C.mitoS}">митохондрии</text>`;
   if (frag) { [[306,156],[334,168],[364,154],[392,168]].forEach(([x, y]) => net += `<ellipse cx="${x}" cy="${y}" rx="12" ry="6" fill="${C.mito}" stroke="${C.mitoS}" stroke-width="1.3"/>`);
-    net += `<text x="350" y="190" class="tiny" fill="${C.mitoS}" text-anchor="middle">фрагментирована</text>`; }
-  else { net += `<ellipse cx="326" cy="160" rx="30" ry="8" fill="${C.mito}" stroke="${C.mitoS}" stroke-width="1.3"/><ellipse cx="376" cy="166" rx="26" ry="8" fill="${C.mito}" stroke="${C.mitoS}" stroke-width="1.3"/><line x1="354" y1="161" x2="352" y2="165" stroke="${C.mitoS}" stroke-width="3"/>`;
-    net += `<text x="350" y="190" class="tiny" fill="${C.mitoS}" text-anchor="middle">трубчатая</text>`; }
+    net += `<text x="350" y="190" class="tiny" fill="${C.mitoS}" text-anchor="middle">мелкие фрагменты</text>`; }
+  else { net += `<ellipse cx="320" cy="158" rx="22" ry="8" fill="${C.mito}" stroke="${C.mitoS}" stroke-width="1.3"/><ellipse cx="376" cy="160" rx="22" ry="8" fill="${C.mito}" stroke="${C.mitoS}" stroke-width="1.3"/>`;
+    net += `<text x="350" y="190" class="tiny" fill="${C.mitoS}" text-anchor="middle">короткие, отдельные</text>`; }
   L.push(`<g>${net}</g>`);
   return L.join('');
 }
@@ -3217,7 +3230,7 @@ function contactSVG(s, cond) {
   <rect x="8" y="60" width="70" height="136" rx="10" fill="#E6EDF5" stroke="${C.er}" stroke-width="2"/>
   <text x="43" y="54" class="tiny" text-anchor="middle">просвет ЭПР</text>
   ${caDots(40, 110, [0, 3, 4, 6][s.erca >= 0 ? s.erca : 3], 3.4, CA)}
-  <rect x="74" y="120" width="10" height="30" fill="${s.ip3 >= 2 ? C.sig : '#94A3B8'}"/><text x="60" y="170" class="tiny" text-anchor="middle">IP₃R</text>
+  <rect x="74" y="120" width="10" height="30" fill="${s.ip3 >= 2 && cond !== 'xest' ? C.sig : '#94A3B8'}"/>${cond === 'xest' ? '<circle cx="90" cy="135" r="6" fill="#334155"/>' : ''}<text x="60" y="170" class="tiny" text-anchor="middle">IP₃R${cond === 'xest' ? ' закрыт' : ''}</text>
   <!-- зазор -->
   <line x1="92" y1="135" x2="150" y2="135" stroke="#64748B" stroke-width="1.2" stroke-dasharray="3 3"/>
   <path d="M96 100 q8 40 0 70" fill="none" stroke="#94A3B8" stroke-width="2"/><text x="120" y="96" class="tiny" text-anchor="middle">GRP75</text>
@@ -3408,7 +3421,7 @@ const IV = {
     st: {exch: 'F', mature: 'F', gran: 'V'}, src: ['Patel2015', 'Molliex2015', 'Gorsheneva2024'],
     win: ['нейрон / in vitro', 'Созревание капель очищенного FUS в твёрдоподобное состояние и ускорение перехода заменой G156E показаны in vitro (Patel 2015; hnRNPA1 — Molliex 2015) и связаны с боковым амиотрофическим склерозом; прямых доказательств такого перехода в живой клетке почти нет (Горшенева 2024).'],
     note: 'Переход капель очищенного FUS из жидкого в твёрдоподобное, волокнистое состояние и его ускорение заменой G156E показаны in vitro (Patel 2015; hnRNPA1 — Molliex 2015). FRAP здесь измеряет сам белок FUS: замедление обмена относится к FUS, а не к G3BP1. В модели такой фокус не разбирается при снятии стресса.',
-    mod: s => { s.exch = [0,0,0,1,1,1,1]; s.mature = [0,0,0,1,2,3,3]; s.gran = [0,0,0,2,3,3,2]; s.enrich = [0,0,0,2,3,3,2]; return s; }}
+    mod: s => { s.exch = [0,0,0,2,1,1,1]; s.mature = [0,0,0,1,2,3,3]; s.gran = [0,0,0,2,3,3,2]; s.enrich = [0,0,0,2,3,3,2]; return s; }}
 };
 const VARY = ['noeif2a', 'g3bpko', 'hex', 'overexp', 'mature'];
 const METH = {
@@ -3456,18 +3469,18 @@ function signalLayer(s, cond) {  /* слой механизма поверх о�
   if (on) L.push(`<text x="126" y="34" class="lbs" fill="${C.ins}" font-weight="600">окислительный стресс</text>`);
   /* рибосомы / полисомы на мРНК (трансляция) — в свободной цитоплазме над ядром */
   const ribN = s.polys;                   /* сколько рибосом на нити */
-  let ribo = `<path d="M248 126 q49 -12 98 0" fill="none" stroke="#C0564A" stroke-width="2"/>`;
-  for (let i = 0; i < ribN; i++) { const x = 266 + i * 28; ribo += `<circle cx="${x}" cy="124" r="7.5" fill="#C98E8E" stroke="#8A4B43"/>`; }
+  let ribo = `<path d="M238 168 q49 -12 98 0" fill="none" stroke="#C0564A" stroke-width="2"/>`;
+  for (let i = 0; i < ribN; i++) { const x = 256 + i * 28; ribo += `<circle cx="${x}" cy="166" r="7.5" fill="#C98E8E" stroke="#8A4B43"/>`; }
   /* синтезируемые белки (функциональный показатель) */
-  for (let i = 0; i < s.synth; i++) ribo += `<rect x="${262 + i * 28}" y="102" width="9" height="9" rx="1.5" fill="${C.ins}" opacity=".9"/>`;
+  for (let i = 0; i < Math.min(s.synth, ribN); i++) ribo += `<rect x="${252 + i * 28}" y="144" width="9" height="9" rx="1.5" fill="${C.ins}" opacity=".9"/>`;
   L.push(`<g class="hot" data-ph="2" tabindex="0" role="button" aria-label="Трансляция и свободные мРНП: этап 2">
-    <rect class="hl" x="242" y="96" width="118" height="48" rx="6" fill="transparent" stroke="none"/>${ribo}
-    <text x="248" y="152" class="lbs" fill="#8A4B43">рибосомы / полисомы</text></g>`);
+    <rect class="hl" x="232" y="138" width="112" height="48" rx="6" fill="transparent" stroke="none"/>${ribo}
+    <text x="236" y="194" class="lbs" fill="#8A4B43">${ribN ? 'рибосомы / полисомы' : 'мРНК без рибосом'}</text></g>`);
   /* фосфо-eIF2α при стрессе (метка на факторе инициации) */
-  if (s.peif2a >= 2) L.push(`<circle cx="250" cy="124" r="4.6" fill="${C.p}"/><text x="250" y="127.5" class="pp">P</text><text x="356" y="122" class="lbs" fill="${C.p}">eIF2α-P (фактор инициации)</text>`);
+  if (s.peif2a >= 2) L.push(`<circle cx="238" cy="166" r="4.6" fill="${C.p}"/><text x="238" y="169.5" class="pp">P</text><text x="236" y="132" class="lbs" fill="${C.p}">eIF2α-P (фактор инициации)</text>`);
   /* свободные мРНП (свёрнутая РНК с белком) */
-  const mp = [[356,190],[390,212],[360,232],[396,182],[372,254]];
-  for (let i = 0; i < s.freemrnp; i++) { const [x, y] = mp[i % mp.length]; L.push(`<path d="M${x} ${y} q5 -6 10 0 t10 0" fill="none" stroke="${C.rna}" stroke-width="1.8"/><circle cx="${x + 20}" cy="${y - 1}" r="3" fill="${C.foxo}" opacity=".8"/>`); }
+  const mp = [[378,196],[390,216],[360,232],[396,180],[372,254]];
+  for (let i = 0; i < s.freemrnp; i++) { const [x, y] = mp[i % mp.length]; L.push(`<path d="M${x} ${y} q5 -6 10 0 t10 0" fill="none" stroke="${C.rna}" stroke-width="1.8"/>${cond === 'g3bpko' ? '' : `<circle cx="${x + 20}" cy="${y - 1}" r="3" fill="${C.foxo}" opacity=".8"/>`}`); }
   if (s.freemrnp > 0) L.push(`<text x="352" y="172" class="tiny" fill="${C.rna}">свободные мРНП</text>`);
   /* диффузный G3BP1 */
   const dop = [.0, .3, .6, .9][s.g3bpC];
@@ -3741,12 +3754,23 @@ const CLABEL = {'C6.topology': 'CTCF–когезин / TAD', 'C6.enhancer': 'Э
 
 /* ---------- отрисовка: локус внутри ядра гепатоцита */
 function dnaX(x) { return x; }
+const NEWS = '#38BDF8';   /* новая цепь после репликации */
+/* вторая дочерняя молекула: новая цепь сверху, старая с меткой снизу */
+function dupl(x1, x2, y, bx, d) {
+  return `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${NEWS}" stroke-width="3"/><line x1="${x1}" y1="${y + 5}" x2="${x2}" y2="${y + 5}" stroke="#1F2937" stroke-width="3"/>
+    <line x1="${bx}" y1="${y}" x2="${bx}" y2="${y - 9}" stroke="#94A3B8" stroke-width="2"/><circle cx="${bx}" cy="${y - 11}" r="4" fill="#fff" stroke="#94A3B8" stroke-width="1.6"/><line x1="${bx + d}" y1="${y}" x2="${bx + d}" y2="${y - 9}" stroke="${ME}" stroke-width="2"/><circle cx="${bx + d}" cy="${y - 11}" r="4" fill="${ME}" stroke="${ME}" stroke-width="1.6"/>`;
+}
+/* удаление метки: три окисления TET, затем TDG и эксцизионная репарация */
+function tetPath(x, y, d) {
+  return `<g>${[['5mC', ME], ['5hmC', HM], ['5fC', '#D97706'], ['5caC', '#B45309'], ['C', '#fff']].map(([t, c], i) => `<circle cx="${x + i * d}" cy="${y}" r="4.6" fill="${c}" stroke="${i < 4 ? c : '#64748B'}" stroke-width="1.4"/><text x="${x + i * d}" y="${y + 15}" class="tiny" text-anchor="middle">${t}</text>${i ? `<path d="M${x + (i - 1) * d + 7} ${y}h${d - 15}" stroke="${i < 4 ? HM : ENZ}" stroke-width="1.6" marker-end="url(#infA)"/>` : ''}`).join('')}<text x="${x + 3.5 * d}" y="${y - 10}" class="tiny" text-anchor="middle" fill="${ENZ}">TDG, репарация</text></g>`;
+}
 function methMarks(s, bx, by) {  /* две «леденцовые» метки диады над линией ДНК у энхансера */
   const col = s.tet >= 2 ? HM : ME;              /* при активных TET часть меток окислена (5hmC) */
   const both = s.me5 >= 2 && s.hemi < 2;         /* полностью метилирована */
   const half = s.hemi >= 2;                       /* полуметилирована */
+  const ox = s.tet >= 2 && s.me5 >= 1 && !half;   /* TET окислил метку, вырезана ещё не вся */
   const mk = (x, filled) => `<line x1="${x}" y1="${by}" x2="${x}" y2="${by - 11}" stroke="${filled ? col : '#94A3B8'}" stroke-width="2"/><circle cx="${x}" cy="${by - 13}" r="4" fill="${filled ? col : '#fff'}" stroke="${filled ? col : '#94A3B8'}" stroke-width="1.6"/>`;
-  return mk(bx, both || half) + mk(bx + 9, both);
+  return mk(bx, both || half || ox) + mk(bx + 9, both);
 }
 function signalLayer(s, cond) {
   const L = [];
@@ -3780,7 +3804,8 @@ function signalLayer(s, cond) {
   else if (s.tet >= 2) { ez = HM; ezl = 'TET'; }
   if (ezl) L.push(`<g class="hot" data-ph="${s.dnmt3 >= 2 ? 2 : (s.dnmt1 >= 2 ? 5 : 6)}" tabindex="0" role="button" aria-label="Фермент метилирования: ${esc(ezl)}"><rect class="hl" x="${eX - 44}" y="${yl - 48}" width="84" height="16" rx="7" fill="#fff" stroke="${ez}" stroke-width="1.6"/><text x="${eX - 2}" y="${yl - 36}" class="tiny" text-anchor="middle" fill="${ez}" font-weight="700">${ezl}</text></g>`);
   /* метка деления (полуметилированная диада) */
-  if (s.hemi >= 2) L.push(`<g class="hot" data-ph="4" tabindex="0" role="button" aria-label="Деление: полуметилированная диада"><line class="hl" x1="430" y1="${yl + 7}" x2="596" y2="${yl + 7}" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 4"/><text x="438" y="${yl + 34}" class="tiny" fill="${C.lab}">после деления: диада полуметилирована</text></g>`);
+  if (s.hemi >= 2) L.push(`<g class="hot" data-ph="4" tabindex="0" role="button" aria-label="Деление: полуметилированная диада"><line class="hl" x1="430" y1="${yl + 5}" x2="596" y2="${yl + 5}" stroke="${NEWS}" stroke-width="3"/>${s.tet >= 2 ? '' : dupl(430, 596, yl + 40, eX - 4, 9) + `<text x="438" y="${yl + 62}" class="tiny" fill="${C.lab}">метка — на старой цепи</text>`}</g>`);
+  if (s.tet >= 2) L.push(tetPath(440, 350, 30));
   return L.join('');
 }
 function meterRow(y, lv, col, label) { return meter(12, y, lv, col, label); }
@@ -3802,13 +3827,14 @@ function locusSVG(s, cond) {
   <line x1="8" y1="${yl}" x2="322" y2="${yl}" stroke="#1F2937" stroke-width="3"/>
   ${s.contact >= 2 ? `<path d="M${eX} ${yl - 7} C ${eX} ${yl - 70}, ${pX} ${yl - 70}, ${pX} ${yl - 7}" fill="none" stroke="${CON}" stroke-width="2.4" stroke-dasharray="5 4" opacity="${s.contact === 2 ? .55 : 1}"/><text x="${(eX + pX) / 2}" y="${yl - 62}" class="tiny" text-anchor="middle" fill="${CON}">контакт энхансер–промотор</text>` : `<text x="${(eX + pX) / 2}" y="${yl - 26}" class="tiny" text-anchor="middle" fill="#B91C1C">контакт потерян</text>`}
   <rect x="${eX - 24}" y="${yl - 7}" width="48" height="14" rx="3" fill="${ENH}" opacity="${.3 + .22 * s.eact}" stroke="${ENH}"/><text x="${eX}" y="${yl + 22}" class="tiny" text-anchor="middle">энхансер (мотив с CpG)</text>
-  ${mk(eX - 6, both || half)}${mk(eX + 7, both)}
+  ${mk(eX - 6, both || half || (s.tet >= 2 && s.me5 >= 1))}${mk(eX + 7, both)}
   <ellipse cx="${eX}" cy="${yl - 34}" rx="17" ry="11" fill="${FAC}" opacity="${op(s.occ)}"/><text x="${eX}" y="${yl - 30}" class="pp" style="font-size:8px" opacity="${s.occ ? 1 : 0}">фактор</text>
   <rect x="${pX - 22}" y="${yl - 7}" width="44" height="14" rx="3" fill="${PROM}" opacity=".8" stroke="${PROM}"/><text x="${pX}" y="${yl + 22}" class="tiny" text-anchor="middle">промотор мишени</text>
   <path d="M${pX + 24} ${yl} v-18 h14" fill="none" stroke="#1F2937" stroke-width="2" marker-end="url(#infA)"/>
   <g>${rna}</g>${s.nrna ? `<text x="320" y="${yl - 42}" class="tiny" text-anchor="end" fill="${C.rna}">новая РНК мишени</text>` : ''}
   ${ezl ? `<rect x="${eX - 48}" y="${yl - 58}" width="150" height="17" rx="8" fill="#fff" stroke="${ez}" stroke-width="1.6"/><text x="${eX + 27}" y="${yl - 46}" class="tiny" text-anchor="middle" fill="${ez}" font-weight="700">${ezl}</text>` : ''}
-  ${s.hemi >= 2 ? `<line x1="8" y1="${yl + 8}" x2="322" y2="${yl + 8}" stroke="#94A3B8" stroke-width="2.4" stroke-dasharray="6 4"/><text x="12" y="${yl + 40}" class="tiny" fill="${C.lab}">после деления: новая цепь без метки</text>` : ''}
+  ${s.hemi >= 2 ? `<line x1="8" y1="${yl + 5}" x2="322" y2="${yl + 5}" stroke="${NEWS}" stroke-width="3"/>${s.tet >= 2 ? '' : `<text x="12" y="${yl + 40}" class="tiny" fill="${C.lab}">голубая цепь — новая, без метки</text>`}` : ''}
+  ${s.tet >= 2 ? `<text x="12" y="${yl + 40}" class="tiny" fill="${HM}">5mC → 5hmC → 5fC → 5caC (TET) → C (TDG и репарация)</text>` : ''}
   ${meterRow(200, s.me5, ME, 'Метилирование CpG')}
   ${meterRow(220, s.occ, FAC, 'Фактор на мотиве')}
   ${meterRow(240, s.contact, CON, 'Контакт E–промотор')}
@@ -3920,7 +3946,7 @@ const ABBR = [
  ['Cyp2b10', 'ген цитохрома P450 2B10 мыши — мишень CAR', 'Cyp2[Bb]10'],
  ['H3K4me3', 'триметилированный лизин 4 гистона H3 (на рисунке — K4)', 'H3K4me3|K4(?![0-9])'],
  ['H3K9me3', 'триметилированный лизин 9 гистона H3 (на рисунке — K9)', 'H3K9me3|K9(?!\\s*\\()'],
- ['ASC-2', 'коактиватор ядерных рецепторов (метилтрансферазный комплекс H3K4)'],
+ ['ASC-2', 'коактиватор ядерных рецепторов; привлекает метилтрансферазы H3K4 — MLL3 и MLL4'],
  ['JMJD2d', 'гистоновая деметилаза, снимающая H3K9me3']
 ].concat(ABBR_X).filter((a, i, arr) => arr.findIndex(b => b[0] === a[0]) === i).map(([t, d, re]) => [t, d, new RegExp('(?<![A-Za-zА-Яа-яЁё0-9])(?:' + (re || t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) + ')(?![a-zа-яё])')]);
 function svgTexts() { return [...document.querySelectorAll('#cell svg text, #locus svg text')]; }

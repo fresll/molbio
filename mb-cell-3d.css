@@ -90,6 +90,7 @@
 }
 @media (max-width:640px){
  .c3-on .canvas{height:45vh;height:45svh;min-height:290px}
+ .c3-on .canvas.c3-two{height:54vh;height:54svh;min-height:340px}
  .c3 .c3-lb{font-size:12.5px;line-height:15px;max-width:150px}
  .c3 .c3-lb.k-ch,.c3 .c3-lb.k-in:not(.body){padding:1px 6px 1px 5px;border-left-width:3px}
  .c3-cap{font-size:13.5px}

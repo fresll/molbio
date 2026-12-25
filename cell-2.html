@@ -415,7 +415,7 @@ const C = {mem: '#B9A58A', cyto: '#FFF8EE', nb: '#F3EEE6', nuc: '#EEF1F8', env: 
 function anatomy() {
   const micro = (y0, dy) => { let d = ''; for (let x = 142; x <= 718; x += 13) d += `M${x} ${y0}v${dy}`; return d; };
   const mitos = [[190,140,-25],[232,402,15],[330,432,-8],[612,136,20],[700,214,-60],[688,368,45],[590,446,5],[160,300,75],[470,452,-15],[640,300,80]];
-  const mito = ([x, y, a]) => `<g transform="translate(${x} ${y}) rotate(${a})"><ellipse rx="27" ry="12" fill="${C.mito}" stroke="${C.mitoS}" stroke-width="1.4"/><path d="M-18 -5 q4 8 8 0 t8 0 t8 0 t8 0" fill="none" stroke="${C.mitoS}" stroke-width="1"/></g>`;
+  const mito = ([x, y, a]) => `<g transform="translate(${x} ${y}) rotate(${a})"><ellipse rx="27" ry="12" fill="${C.mito}" stroke="${C.mitoS}" stroke-width="1.4"/><path d="M-22 0C-22 -5 -17 -7.4 -12 -8V2.5h2.6V-8.4L-1 -8.8V2.5H1.6V-8.8L9.4 -8.2V2.5H12V-7.8C17 -7 22 -5 22 0S17 7 7 8.4V-2.5H4.4V8.7L-4.4 8.7V-2.5H-7V8.4C-17 7 -22 5 -22 0z" fill="#F7ECE2" stroke="${C.mitoS}" stroke-width="1" stroke-linejoin="round"/></g>`;
   const gly = (x, y) => { let s = ''; [[0,0],[6,3],[-5,4],[2,-6],[-7,-3],[8,-4],[0,8]].forEach(([dx, dy]) => s += `<circle cx="${x + dx}" cy="${y + dy}" r="2.4" fill="${C.gly}"/>`); return s; };
   const er = () => { let s = ''; [128, 140, 152].forEach(r => { const a0 = -50 * Math.PI / 180, a1 = 15 * Math.PI / 180;
       const p = a => [500 + r * Math.cos(a), 285 + r * Math.sin(a)];
@@ -1394,8 +1394,10 @@ const EDGE_PHASE = {E215: 1, E216: 2, E222: 3, E223: 6};
 const CLABEL = {'C8.anaplerosis': 'Анаплероз и катаплероз', 'C8.acetylcoa': 'Ацетил-CoA и цитрат', 'C8.tca': 'ЦТК: окисление и биосинтез', 'C8.flux': 'Поток и содержание', 'C8.glycolysis': 'Аэробный гликолиз'};
 
 /* ---------- геометрия сцены: увеличенная митохондрия в свободной цитоплазме слева-внизу (x 150–420) */
-const MX = 300, MY = 336;          /* центр матрикса */
-const RING = [300, 330, 50];       /* кольцо ЦТК: cx, cy, r */
+const MX = 258, MY = 336;          /* центр матрикса */
+const RING = [240, 330, 44];       /* кольцо ЦТК: cx, cy, r */
+/* пара «пора наружной мембраны (VDAC) — переносчик внутренней»: o и i — точки на мембранах, a — наклон оси */
+const gate3 = (ox, oy, ix, iy, a, on) => [[ox, oy, '#1D4ED8'], [ix, iy, on ? '#0F766E' : '#94A3B8']].map(([x, y, c]) => `<rect x="${x - 7}" y="${y - 5}" width="14" height="10" rx="2.5" fill="${c}" transform="rotate(${a} ${x} ${y})"/>`).join('');
 function dots(cx, cy, n, r, col) { const P = [[0, 0], [10, -4], [-9, 4], [5, 8], [-6, -7], [11, 4], [-2, 10], [8, -8]]; let s = '';
   for (let i = 0; i < n && i < P.length; i++) s += `<circle cx="${cx + P[i][0]}" cy="${cy + P[i][1]}" r="${r}" fill="${col}"/>`; return s; }
 
@@ -1406,23 +1408,23 @@ function signalLayer(s, cond) {
     <marker id="S203-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0891B2"/></marker>
     <marker id="S203-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${GLC}"/></marker></defs>`);
   /* увеличенная митохондрия (матрикс) */
-  L.push(`<ellipse cx="${MX}" cy="${MY}" rx="150" ry="94" fill="${C.mito}" stroke="${C.mitoS}" stroke-width="2"/>
-    <ellipse cx="${MX}" cy="${MY}" rx="134" ry="80" fill="#F3E3D6" stroke="${C.mitoS}" stroke-width="1.3"/>
+  L.push(`<ellipse cx="160" cy="342" rx="18" ry="32" fill="${C.cyto}"/><ellipse cx="${MX}" cy="${MY}" rx="138" ry="94" fill="${C.mito}" stroke="${C.mitoS}" stroke-width="2"/>
+    <ellipse cx="${MX}" cy="${MY}" rx="122" ry="79" fill="#F3E3D6" stroke="${C.mitoS}" stroke-width="1.3"/>
     <text x="${MX}" y="${MY + 70}" class="tiny" text-anchor="middle" fill="${C.mitoS}">матрикс митохондрии</text>`);
   /* вход пирувата слева */
   L.push(`<g class="hot" data-ph="0" tabindex="0" role="button" aria-label="Два входа пирувата: этап 0">
-    <rect class="hl" x="150" y="${MY - 16}" width="40" height="32" rx="5" fill="transparent" stroke="none"/>
-    ${dots(170, MY, 2, 4, CB)}<text x="170" y="${MY - 20}" class="lbs" text-anchor="middle" fill="${C.mitoS}">пируват</text>
-    <rect x="186" y="${MY - 9}" width="6" height="18" fill="#64748B"/></g>`);
+    <rect class="hl" x="74" y="${MY - 16}" width="70" height="32" rx="5" fill="transparent" stroke="none"/>
+    ${dots(96, MY, 2, 4, CB)}<text x="94" y="${MY - 14}" class="lbs" text-anchor="middle" fill="#0F766E">пируват</text>
+    <path d="M110 ${MY} H146" stroke="${CB}" stroke-width="2"/>${gate3(120, MY, 136, MY, 0, 1)}</g>`);
   /* PDH → ацетил-CoA (вверх-влево) */
   L.push(`<g class="hot" data-ph="0" tabindex="0" role="button" aria-label="PDH: окисление пирувата">
-    ${arrow(196, MY - 6, 244, MY - 42, '#64748B', 'inf')}
-    <text x="168" y="${MY - 54}" class="tiny" fill="#475569">PDH → ацетил-CoA</text></g>`);
+    ${arrow(150, MY - 5, 205, MY - 28, '#64748B', 'inf')}
+    <text x="156" y="${MY - 46}" class="tiny" fill="#475569">PDH →</text><text x="156" y="${MY - 35}" class="tiny" fill="#475569">ацетил-CoA</text></g>`);
   /* PC → ОАА (анаплероз) */
   const pc = s.pc_flux;
   L.push(`<g class="hot" data-ph="1" tabindex="0" role="button" aria-label="Анаплероз пируваткарбоксилазой: этап 1">
-    ${pc > 0 ? arrow(196, MY + 8, RING[0] - 44, RING[1] + 30, pc >= 2 ? ANA : '#94A3B8', 'inf') : ''}
-    <text x="168" y="${MY + 40}" class="tiny" fill="${pc >= 2 ? ANA : '#94A3B8'}">PC: +CO₂</text></g>`);
+    ${pc > 0 ? arrow(150, MY + 5, RING[0] - 45, RING[1] + 26, pc >= 2 ? ANA : '#94A3B8', 'inf') : ''}
+    <text x="146" y="${MY + 30}" class="tiny" fill="${pc >= 2 ? ANA : '#94A3B8'}">PC: +CO₂</text></g>`);
   /* кольцо ЦТК с узлами */
   const nodes = [['цитрат', RING[0], RING[1] - RING[2]], ['α-КГ', RING[0] + RING[2], RING[1]], ['сукцинил-CoA', RING[0], RING[1] + RING[2]], ['ОАА', RING[0] - RING[2], RING[1]]];
   L.push(`<circle cx="${RING[0]}" cy="${RING[1]}" r="${RING[2]}" fill="none" stroke="${C.mitoS}" stroke-width="2.4" stroke-dasharray="${s.tca_flux >= 2 ? '1 0' : '5 5'}"/>
@@ -1431,27 +1433,29 @@ function signalLayer(s, cond) {
     <circle class="hl" cx="${RING[0]}" cy="${RING[1]}" r="${RING[2] + 6}" fill="transparent" stroke="none"/>
     ${nodes.map(([t, x, y]) => `<circle cx="${x}" cy="${y}" r="4" fill="${C.mitoS}"/>`).join('')}
     ${dots(RING[0], RING[1] - RING[2] + 2, [0, 1, 2, 3][s.cit], 2.6, CB)}</g>`);
-  L.push(`<text x="${RING[0] - 2}" y="${RING[1] - RING[2] - 8}" class="tiny" text-anchor="middle">цитрат</text>`);
+  L.push(`<text x="${RING[0] + 9}" y="${RING[1] - RING[2] - 6}" class="tiny">цитрат</text>`);
   L.push(`<text x="${RING[0] - RING[2] - 6}" y="${RING[1] + 14}" class="tiny" text-anchor="end">ОАА</text>`);
   /* катаплероз: цитрат → цитозоль (ACLY) вверх */
   const cat = s.catap;
   L.push(`<g class="hot" data-ph="2" tabindex="0" role="button" aria-label="Катаплероз: отток в биосинтез, этап 2">
     ${cat > 0 ? arrow(RING[0], RING[1] - RING[2] - 4, RING[0], 210, cat >= 2 ? CAT : '#94A3B8', 'inf') : ''}
+    ${gate3(RING[0], MY - 94, RING[0], MY - 79, 90, cat > 0)}
     <text x="${RING[0] + 8}" y="206" class="tiny" fill="${cat >= 2 ? CAT : '#94A3B8'}">цитрат → ACLY (липиды)</text></g>`);
   /* глюконеогенез: ОАА → ФЕПКК → глюкоза в кровь (вверх-влево) */
   const gl = cond === 'pepck' ? 0 : s.gluconeo;   /* поток через ФЕПКК */
   L.push(`<g class="hot" data-ph="4" tabindex="0" role="button" aria-label="Глюконеогенез: выход глюкозы, этап 4">
-    ${gl > 0 ? `<path d="M${RING[0] - RING[2] + 2} ${RING[1] + 6} C 240 ${RING[1] + 30} 240 380 240 ${424}" fill="none" stroke="${gl >= 2 ? '#0891B2' : '#94A3B8'}" stroke-width="2.4" marker-end="url(#S203-m)"/><path d="M238 444 L 234 470" fill="none" stroke="${gl >= 2 ? GLC : '#94A3B8'}" stroke-width="2.4" marker-end="url(#S203-g)"/>
-    <text x="248" y="441" class="tiny" fill="${gl >= 2 ? '#0E7490' : '#94A3B8'}">малат → ОАА</text>` : ''}
-    <text x="224" y="462" class="tiny" text-anchor="end" fill="${cond === 'pepck' ? '#B91C1C' : gl >= 2 ? GLC : '#94A3B8'}">${cond === 'pepck' ? 'нет ФЕПКК' : 'ФЕПКК → глюкоза'}</text>
-    ${gl >= 2 ? `<circle cx="246" cy="516" r="6" fill="${GLC}"/><circle cx="262" cy="520" r="6" fill="${GLC}"/><text x="276" y="524" class="lbs" fill="${GLC}">глюкоза в кровь</text>` : ''}</g>`);
+    ${gl > 0 ? `<path d="M${RING[0] - RING[2] + 2} ${RING[1] + 6} C 194 ${RING[1] + 30} 196 392 184 ${440}" fill="none" stroke="${gl >= 2 ? '#0891B2' : '#94A3B8'}" stroke-width="2.4" marker-end="url(#S203-m)"/>${gate3(189, 418, 192, 402, 105, 1)}<path d="M178 462 L 184 504" fill="none" stroke="${gl >= 2 ? GLC : '#94A3B8'}" stroke-width="2.4" marker-end="url(#S203-g)"/><rect x="173" y="471" width="14" height="13" rx="3" fill="#7C3AED"/>
+    <text x="196" y="446" class="tiny" fill="${gl >= 2 ? '#0E7490' : '#94A3B8'}">малат → ОАА</text>` : ''}
+    <text x="196" y="462" class="tiny" fill="${cond === 'pepck' ? '#B91C1C' : gl >= 2 ? GLC : '#94A3B8'}">${cond === 'pepck' ? 'нет ФЕПКК' : 'ФЕПКК → глюкоза'}</text>
+    ${gl >= 2 ? `<circle cx="190" cy="516" r="6" fill="${GLC}"/><circle cx="206" cy="520" r="6" fill="${GLC}"/><text x="220" y="524" class="lbs" fill="${GLC}">глюкоза в кровь</text>` : ''}</g>`);
   /* показатели состояния матрикса: аспартат и NADPH/глутатион (справа внутри) */
   L.push(`<g class="hot" data-ph="4" tabindex="0" role="button" aria-label="Аспартат, NADPH и глутатион: этап 4">
     <text x="${RING[0] + RING[2] + 14}" y="${RING[1] - 6}" class="tiny" fill="${s.asp >= 2 ? '#0F766E' : '#94A3B8'}">аспартат ${['нет', 'мало', 'средне', 'много'][s.asp]}</text>
-    <text x="${RING[0] + RING[2] + 14}" y="${RING[1] + 12}" class="tiny" fill="${s.nadph_gsh >= 2 ? '#CA8A04' : '#94A3B8'}">NADPH, глутатион ${['нет', 'мало', 'средне', 'много'][s.nadph_gsh]}</text></g>`);
+    <text x="${RING[0] + RING[2] + 14}" y="${RING[1] + 12}" class="tiny" fill="${s.nadph_gsh >= 2 ? '#A16207' : '#94A3B8'}">NADPH,</text>
+    <text x="${RING[0] + RING[2] + 14}" y="${RING[1] + 24}" class="tiny" fill="${s.nadph_gsh >= 2 ? '#A16207' : '#94A3B8'}">глутатион ${['нет', 'мало', 'средне', 'много'][s.nadph_gsh]}</text></g>`);
   /* окна в другую клетку */
-  if (s._ph === 5 || s.gln_in >= 2 || cond === 'gls') L.push(`<g>${s.gln_in > 0 ? `<path d="M432 416 L ${RING[0] + RING[2] + 5} ${RING[1] + 8}" fill="none" stroke="${ANA}" stroke-width="${s.gln_in >= 2 ? 2.4 : 1.6}" marker-end="url(#S203-a)"/>` : ''}<text x="388" y="428" class="tiny" fill="${cond === 'gls' ? '#B91C1C' : ANA}">${cond === 'gls' ? 'GLS подавлена: нет входа глутамина' : 'глутамин → GLS → α-КГ'}</text></g>`);
-  if (s._ph === 6) L.push(`<g><path d="M161 ${MY + 8} L 143 398" fill="none" stroke="${CAT}" stroke-width="2" marker-end="url(#S203-c)"/><text x="141" y="412" class="tiny" text-anchor="middle" fill="${CAT}">лактат (ЛДГ)</text></g>`);
+  if (s._ph === 5 || s.gln_in >= 2 || cond === 'gls') L.push(`<g>${s.gln_in > 0 ? `<path d="M378 428 L 354 396 L ${RING[0] + RING[2] + 5} ${RING[1] + 6}" fill="none" stroke="${ANA}" stroke-width="${s.gln_in >= 2 ? 2.4 : 1.6}" stroke-linejoin="round" marker-end="url(#S203-a)"/>${gate3(361, 405, 351, 392, 53, 1)}` : ''}<text x="386" y="434" class="tiny" fill="${cond === 'gls' ? '#B91C1C' : ANA}">${cond === 'gls' ? 'GLS подавлена: нет входа глутамина' : 'глутамин → GLS → α-КГ'}</text></g>`);
+  if (s._ph === 6) L.push(`<g><path d="M94 ${MY + 12} L 98 392" fill="none" stroke="${CAT}" stroke-width="2" marker-end="url(#S203-c)"/><text x="112" y="408" class="tiny" text-anchor="middle" fill="${CAT}">лактат (ЛДГ)</text></g>`);
   return L.join('');
 }
 
@@ -2116,8 +2120,8 @@ function cellLayer(s, cond) {
       <text x="380" y="258" class="lbs" text-anchor="end" fill="${s.imp >= 2 ? K.imp : '#64748B'}">${['импорта нет', 'импорт слабый', 'импорт замедлен', 'белок входит'][s.imp]}</text>`); }
   /* ANT и MCU (этап 3) */
   L.push(`<g class="hot" data-ph="3" tabindex="0" role="button" aria-label="ANT и MCU: этап 3">
-    <rect class="hl" x="306" y="146" width="8" height="22" rx="2" fill="${s.ant ? K.ant : K.mute}"/><text x="310" y="188" class="tiny" text-anchor="middle">ANT</text>
-    ${s.ant ? ar('M318 176 Q326 156 318 134', 'ant', 1.4 + s.ant * 0.4) + ar('M302 134 Q296 156 302 172', 'ant', 1.2) : ''}
+    <rect class="hl" x="302" y="146" width="16" height="22" rx="3" fill="${s.ant ? '#99F6E4' : K.mute}" stroke="${s.ant ? K.ant : K.mute}"/><text x="310" y="188" class="tiny" text-anchor="middle">ANT</text>
+    ${s.ant ? ar('M314 176 V136', 'ant', 1.4 + s.ant * 0.3) + ar('M306 136 V174', 'ant', 1.2) : ''}
     ${ph === 3 && s.ant ? `<text x="322" y="202" class="tiny" text-anchor="middle" fill="${K.ant}">ATP наружу, ADP внутрь</text>` : ''}
     <rect class="hl" x="333" y="146" width="7" height="22" rx="2" fill="${s.cain >= 2 ? K.ca : K.mute}"/><text x="337" y="188" class="tiny" text-anchor="middle">MCU</text></g>`);
   if (ph === 3) L.push(`<text x="343" y="128" class="tiny" text-anchor="start" fill="${s.cain ? K.ca : '#64748B'}" font-weight="700">Ca²⁺</text>` +
@@ -2451,7 +2455,7 @@ function mitoLayer(s, cond, ph) {
   L.push(`<text x="374" y="292" class="lbs" text-anchor="end" fill="${s.dpsi === 0 ? K.inh : dpc}" font-weight="600">${s.dpsi === 0 ? 'Δψm = 0' : s.dpsi === 1 ? 'Δψm ↓' : 'Δψm'}</text>`);
   /* NCLX: выход Ca²⁺ (медленнее входа) */
   L.push(`<g class="hot" data-ph="5" tabindex="0" role="button" aria-label="Выход Ca²⁺ через NCLX: этап 5"><rect class="hl" x="245" y="244" width="14" height="16" fill="transparent"/>
-    <rect x="247" y="247" width="10" height="10" rx="2" fill="#7C3AED"/></g><text x="236" y="226" class="lbs" text-anchor="end" fill="#7C3AED">NCLX</text>`);
+    <rect x="247" y="247" width="10" height="10" rx="2" fill="#7C3AED"/><rect x="242" y="229" width="10" height="10" rx="2" fill="${C.sig}"/></g><text x="236" y="226" class="lbs" text-anchor="end" fill="#7C3AED">NCLX</text>`);
   if (s.mca >= 1 && ph >= 4) L.push(ln(260, 268, 243, 224, 'mv', 1.6));
   /* дегидрогеназы: PDH (через PDP1, фосфат снят), IDH3, OGDH (связывают Ca²⁺) */
   const pdhOn = s.pdh >= 2, dhOn = s.mca >= 2;
@@ -2466,7 +2470,7 @@ function mitoLayer(s, cond, ph) {
   if (s.ndh >= 1) L.push(`<ellipse cx="${CX}" cy="347" rx="${12 + s.ndh * 6}" ry="${6 + s.ndh * 2}" fill="${K.ndh}" opacity="${0.1 + s.ndh * 0.07}"/>`);
   L.push(`<text x="${CX}" y="352" class="lbs" text-anchor="middle" fill="${s.ndh === 0 ? K.mute : '#92400E'}" font-weight="${nOn ? 700 : 400}">NADH${s.ndh >= 3 ? ' ↑' : s.ndh === 0 ? ' ↓' : ''}</text>`);
   if (nOn) L.push(ln(250, 321, 274, 338, 'ndh', 1.8), ln(CX, 321, CX, 336, 'ndh', 1.8), ln(338, 321, 314, 338, 'ndh', 1.8));
-  if (s.ndh >= 1 && s.dpsi >= 1) L.push(ln(CX, 357, CX, 392, 'inf', 1.6, 1));
+  L.push(`<rect x="${CX + 22}" y="365" width="12" height="10" rx="2" fill="${s.atp ? '#B45309' : K.mute}"/><path d="M${CX + 28} 366 V358" stroke="${s.atp ? '#B45309' : K.mute}" stroke-width="3"/><circle cx="${CX + 28}" cy="354" r="6" fill="${s.atp ? '#B45309' : K.mute}"/>`); /* ATP-синтаза во внутренней мембране */
   const at = s.atp;
   L.push(`<text x="270" y="408" class="lbs" fill="${at === 0 ? K.inh : at >= 3 ? K.pos : '#475569'}" font-weight="600">${at === 0 ? 'синтез ATP: нет' : at === 1 ? 'синтез ATP ↓' : at >= 3 ? 'синтез ATP ↑' : 'синтез ATP'}</text>`);
   /* пора перехода проницаемости */
@@ -2792,13 +2796,15 @@ function signalLayer(s, cond) {
     <text x="486" y="304" class="tiny" text-anchor="middle" font-weight="700" fill="${K.nuc}">ядерные гены</text>
     ${nl.map(([t, c], i) => `<text x="486" y="${318 + i * 13}" class="tiny" text-anchor="middle" fill="${c}">${t}</text>`).join('')}</g>`);
   /* импорт ядерно кодируемых белков в митохондрию */
-  L.push(`<path d="M420 304 C 404 302, 388 300, 369 298" fill="none" stroke="${K.mv}" stroke-width="2.2" stroke-dasharray="4 3" marker-end="url(#s207mv)"/>
-    <text x="398" y="290" class="tiny" text-anchor="middle" fill="${K.mv}" font-weight="600">импорт</text>`);
+  L.push(`<path d="M424 302 C 416 292, 409 286, 400 285 S 387 290, 385 298" fill="none" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="4 3"/><text x="386" y="277" class="tiny" text-anchor="middle" fill="#B91C1C" font-weight="600">мРНК</text>
+    <circle cx="385" cy="307" r="7" fill="#C98E8E"/><ellipse cx="385" cy="316" rx="5.5" ry="3.6" fill="#DDB1AE"/>
+    <text x="426" y="361" class="tiny" text-anchor="end" fill="${K.mv}" font-weight="600">импорт: TOM → TIM23</text>`);
   /* увеличенная митохондрия */
   L.push(`<path d="M228 389 L224 358" stroke="#64748B" stroke-width="1.2" stroke-dasharray="2 3"/>
     <g class="hot" data-ph="${ph >= 3 && ph <= 5 ? ph : 3}" tabindex="0" role="button" aria-label="Митохондрия: копии мтДНК и комплексы">
     <ellipse class="hl" cx="${MX}" cy="${MY}" rx="${RXo}" ry="${RYo}" fill="${C.mito}" stroke="${C.mitoS}" stroke-width="2.4"/>
-    <ellipse cx="${MX}" cy="${MY}" rx="86" ry="54" fill="#F7EBE1" stroke="${C.mitoS}" stroke-width="1.2"/></g>
+    <path d="M186 296A86 54 0 0 1 358 296C357 316 350 328 340 328H204C194 328 187 316 186 296z" fill="#F7EBE1" stroke="${C.mitoS}" stroke-width="1.6"/></g>
+    <rect x="359.5" y="304" width="9" height="8" rx="2" fill="#C4B5FD" stroke="${K.mv}"/><rect x="350" y="301.5" width="9" height="8" rx="2" fill="#C4B5FD" stroke="${K.mv}"/><path d="M378 309 L341 303.5" fill="none" stroke="${K.mv}" stroke-width="2.2" stroke-dasharray="4 3" marker-end="url(#s207mv)"/>
     <text x="${MX}" y="226" class="tiny" text-anchor="middle" font-weight="700" fill="#7C5A46">митохондрия (увеличено)</text>`);
   /* копии мтДНК: дикий тип и с вариантом */
   const nTot = [0, 4, 10, 20][s.ntot], nMut = Math.round(nTot * HFR[s.het]);
@@ -2814,8 +2820,7 @@ function signalLayer(s, cond) {
   if (cond === 'gfm1') L.push(`<path d="M294 250 l20 26 M314 250 l-20 26" stroke="${K.inh}" stroke-width="2.4"/>`);
   /* комплексы на внутренней мембране */
   const on = s.c134 >= 2, gone = s.c134 === 0;
-  L.push(`<path d="M208 336 L338 336" stroke="${C.mitoS}" stroke-width="2"/>
-    <g class="hot" data-ph="4" tabindex="0" role="button" aria-label="Комплексы дыхательной цепи: этап 4">
+  L.push(`<g class="hot" data-ph="4" tabindex="0" role="button" aria-label="Комплексы дыхательной цепи: этап 4">
     ${cplx(207, 318, 'Ⅰ', 1, on, gone)}${cplx(233, 318, 'Ⅱ', 0, s.c2 >= 2, false)}${cplx(259, 318, 'Ⅲ', 1, on, gone)}${cplx(285, 318, 'Ⅳ', 1, on, gone)}${cplx(311, 318, 'Ⅴ', 1, on, false)}</g>`);
   /* строка состояния под митохондрией */
   const stl = !nTot ? 'мтДНК нет: Ⅰ, Ⅲ, Ⅳ не собираются' : s.c134 <= 1 && s.het >= 3 ? 'доля варианта выше порога: Ⅰ, Ⅲ, Ⅳ снижены'
@@ -3142,7 +3147,7 @@ function signalLayer(s, cond) {
   const whole = cond === 'nos1p' && s._ph >= 4; /* без S1P и S2P ATF6α доходит до аппарата Гольджи и остаётся целым */
   if (whole) L.push(`<rect x="170" y="212" width="8" height="28" rx="2" fill="#B45309"/><text x="134" y="200" class="tiny" fill="#DC2626">S1P, S2P подавлены</text><text x="184" y="226" class="tiny" fill="#B45309">ATF6α цел</text>`);
   if (s.atf6f >= 1 || whole) {
-    L.push(`<path d="M606 272 C 566 430 250 420 186 238" fill="none" stroke="#B45309" stroke-width="1.8" stroke-dasharray="4 4" marker-end="url(#S208-mv)"/><text x="384" y="420" class="tiny" fill="#B45309">ATF6α → Гольджи</text>`);
+    L.push(`<path d="M606 276 C 634 380 590 424 500 426 C 400 428 226 400 186 238" fill="none" stroke="#B45309" stroke-width="1.8" stroke-dasharray="4 4" marker-end="url(#S208-mv)"/><text x="392" y="416" class="tiny" text-anchor="end" fill="#B45309">ATF6α → Гольджи</text>`);
     if (s.atf6f >= 2) L.push(`<rect x="150" y="205" width="30" height="8" rx="2" fill="#B45309"/><text x="134" y="200" class="tiny" fill="#B45309" text-anchor="start">S1P, S2P</text>`);
   }
   if (s.atf6f >= 2) L.push(`<ellipse cx="200" cy="230" rx="16" ry="9" fill="#B45309" opacity=".85"/><text x="200" y="234" class="pp" style="font-size:8px">ATF6f</text><path d="M214 232 C 300 262 400 272 430 282" fill="none" stroke="#B45309" stroke-width="2" stroke-dasharray="3 4" marker-end="url(#S208-mv)"/>`);
@@ -3728,8 +3733,8 @@ function signalLayer(s, cond) {
   }
   /* сукцинат/фумарат тормозят PHD (псевдогипоксия) */
   if (s.succ >= 3) {
-    L.push(`<ellipse cx="200" cy="150" rx="18" ry="9" fill="#7C3AED" opacity=".85"/><text x="200" y="153" class="pp" style="font-size:7px">Сук/Фум</text><text x="162" y="150" class="tiny" fill="#7C3AED" text-anchor="end">сукцинат,</text><text x="168" y="162" class="tiny" fill="#7C3AED" text-anchor="end">фумарат</text>`);
-    L.push(`<path d="M212 150 h56" stroke="#7C3AED" stroke-width="2" marker-end="url(#S210-inh)"/>`);
+    L.push(`<ellipse cx="236" cy="164" rx="18" ry="9" fill="#7C3AED" opacity=".85"/><text x="236" y="167" class="pp" style="font-size:7px">Сук/Фум</text><text x="214" y="180" class="tiny" fill="#7C3AED" text-anchor="end">сукцинат,</text><text x="220" y="192" class="tiny" fill="#7C3AED" text-anchor="end">фумарат</text>`);
+    L.push(`<path d="M252 160 L271 155" stroke="#7C3AED" stroke-width="2" marker-end="url(#S210-inh)"/>`);
   }
   return L.join('');
 }
@@ -4323,9 +4328,10 @@ function signalLayer(s, cond) {
     if (s.ap >= 1) L.push(arr(AP[0][0] + 12, AP[0][1] + 14, ax - 18, ay - 14, 'mv', 0, 1));
     L.push(arr(lx - 10, ly - 4, ax + 22, ay + 2, 'mv', 0, 1));
   }
-  if (s.deg >= 2) L.push([[392, 380], [400, 368], [386, 366]].map(([x, y]) => `<path d="M${x} ${y - 4} l4 4 l-4 4 l-4 -4 z" fill="${K.aa}"/>`).join(''));
+  if (s.al >= 1) { const q = (18 + s.al * 2) * .72; L.push(`<rect x="${ax + q - 5}" y="${ay - q - 6}" width="10" height="12" rx="2.5" fill="${K.aa}" transform="rotate(42 ${ax + q} ${ay - q})"/>`); }
+  if (s.deg >= 2) L.push([[392, 372], [400, 362], [386, 360]].map(([x, y]) => `<path d="M${x} ${y - 4} l4 4 l-4 4 l-4 -4 z" fill="${K.aa}"/>`).join(''));
   /* повторная активация: аминокислоты возвращаются к входу mTORC1 */
-  if (s.mt >= 2 && ph >= 6 && s.deg >= 1) L.push(`<path d="M382 378 C 400 330, 410 240, 392 192 Q 372 144, 284 146" fill="none" stroke="${K.aa}" stroke-width="2" stroke-dasharray="3 4" marker-end="url(#s212aa)"/>
+  if (s.mt >= 2 && ph >= 6 && s.deg >= 1) L.push(`<path d="M388 368 C 400 330, 410 240, 392 192 Q 372 144, 284 146" fill="none" stroke="${K.aa}" stroke-width="2" stroke-dasharray="3 4" marker-end="url(#s212aa)"/>
     <text x="350" y="134" class="tiny" text-anchor="middle" fill="${K.aa}" font-weight="600">аминокислоты</text>`);
   /* TFEB и новые лизосомные белки */
   const nuc = s.tfn >= 2, [tx, ty] = nuc ? TFN : [376, 304];
@@ -4663,6 +4669,7 @@ function signalLayer(s, cond) {
   /* лизосома и доставка */
   if (s.recep >= 2) { const ly = closed ? CY + 57 : CY + 84, baf = cond === 'baf'; L.push(`<g class="hot" data-ph="8" tabindex="0" role="button" aria-label="Доставка в лизосому: этап 8">
     <circle cx="${CX - 14}" cy="${ly}" r="18" fill="${baf ? '#F1F5F9' : '#F1E3F3'}" stroke="#6B7F2E" stroke-width="1.6"/>
+    ${closed ? `<path d="M${CX - 21} ${CY + 30} H${CX - 7} V${CY + 45} H${CX - 21}z" fill="#F4EFF2"/><path d="M${CX - 21.5} ${CY + 34} V${CY + 42} M${CX - 6.5} ${CY + 34} V${CY + 42}" stroke="#4B8A5A" stroke-width="2.2" stroke-linecap="round"/>` : ''}
     ${closed ? [0, 1, 2].map(i => i < s.redp ? `<circle cx="${CX - 22 + i * 8}" cy="${ly}" r="3.4" fill="#DC2626"/>` : '').join('') : ''}
     <text x="${CX + 8}" y="${ly + 10}" class="lbs" fill="${closed && baf ? '#B91C1C' : '#6B7F2E'}">${closed ? (baf ? 'лизосома не закислена' : 'слияние с лизосомой') : 'лизосома'}</text></g>`); }
   return L.join('');
@@ -5227,7 +5234,7 @@ function signalLayer(s, cond) {
     L.push(`<g class="hot" data-ph="1" tabindex="0" role="button" aria-label="Гликопротеин в ЭПР: этап 1">
       <circle cx="${MX}" cy="${MY + 26}" r="9" fill="#C4B5FD" stroke="#7C3AED"/>
       ${s.gly >= 1 ? `<path d="M${MX} ${MY + 17} l0 -8 m0 8 l6 -4" stroke="#15803D" stroke-width="2" fill="none"/>` : ''}
-      ${s.cnx >= 2 ? `<path d="M${MX - 14} ${MY + 20} q-8 8 0 16" fill="none" stroke="${col}" stroke-width="3"/>` : ''}
+      ${s.cnx >= 2 ? `<path d="M${MX - 26} ${MY - 9} V${MY + 10} Q${MX - 26} ${MY + 17} ${MX - 18} ${MY + 19} q-6 9 4 17" fill="none" stroke="${col}" stroke-width="3" stroke-linecap="round"/>` : ''}
       <text x="${MX}" y="${MY + 50}" class="lbs" text-anchor="middle" fill="#7C3AED">NHK</text></g>`); }
   /* маннозный сигнал / HRD1 канал */
   if (s.mann >= 2) L.push(`<g class="hot" data-ph="3" tabindex="0" role="button" aria-label="HRD1 и выведение: этап 3"><rect x="${MX + 26}" y="${MY - 8}" width="12" height="16" fill="#CBD5E1" stroke="#64748B"/><text x="${MX + 32}" y="${MY + 24}" class="tiny" text-anchor="middle">HRD1</text></g>`);

@@ -439,7 +439,7 @@ const C = {mem: '#B9A58A', cyto: '#FFF8EE', nb: '#F3EEE6', nuc: '#EEF1F8', env: 
 function anatomy() {
   const micro = (y0, dy) => { let d = ''; for (let x = 142; x <= 718; x += 13) d += `M${x} ${y0}v${dy}`; return d; };
   const mitos = [[190,140,-25],[232,402,15],[330,432,-8],[612,136,20],[700,214,-60],[688,368,45],[590,446,5],[160,300,75],[470,452,-15],[640,300,80]];
-  const mito = ([x, y, a]) => `<g transform="translate(${x} ${y}) rotate(${a})"><ellipse rx="27" ry="12" fill="${C.mito}" stroke="${C.mitoS}" stroke-width="1.4"/><path d="M-18 -5 q4 8 8 0 t8 0 t8 0 t8 0" fill="none" stroke="${C.mitoS}" stroke-width="1"/></g>`;
+  const mito = ([x, y, a]) => `<g transform="translate(${x} ${y}) rotate(${a})"><ellipse rx="27" ry="12" fill="${C.mito}" stroke="${C.mitoS}" stroke-width="1.4"/><path d="M-22 0C-22 -5 -17 -7.4 -12 -8V2.5h2.6V-8.4L-1 -8.8V2.5H1.6V-8.8L9.4 -8.2V2.5H12V-7.8C17 -7 22 -5 22 0S17 7 7 8.4V-2.5H4.4V8.7L-4.4 8.7V-2.5H-7V8.4C-17 7 -22 5 -22 0z" fill="#F7ECE2" stroke="${C.mitoS}" stroke-width="1" stroke-linejoin="round"/></g>`;
   const gly = (x, y) => { let s = ''; [[0,0],[6,3],[-5,4],[2,-6],[-7,-3],[8,-4],[0,8]].forEach(([dx, dy]) => s += `<circle cx="${x + dx}" cy="${y + dy}" r="2.4" fill="${C.gly}"/>`); return s; };
   const er = () => { let s = ''; [128, 140, 152].forEach(r => { const a0 = -50 * Math.PI / 180, a1 = 15 * Math.PI / 180;
       const p = a => [500 + r * Math.cos(a), 285 + r * Math.sin(a)];
@@ -2383,7 +2383,7 @@ function signalLayer(s, cond) {
     <text x="356" y="218" class="lbs" text-anchor="middle" fill="${s6on ? K.s6 : '#64748B'}">→ синтез белка</text><text x="372" y="264" class="tiny" text-anchor="middle" fill="${s6on ? K.s6 : '#B91C1C'}">${s6on ? 'eIF4E свободен' : '4E-BP1 ⊣ eIF4E'}</text>${s6on ? `<text x="372" y="276" class="tiny" text-anchor="middle" fill="#64748B">4E-BP1-P выключен</text>` : ''}</g>`);
   /* выход 2: липогенез (SREBP-1c мРНК) — ниже лизосомы */
   const srOn = s.srebp >= 2;
-  if (mtorOn) L.push(arrow(mpx + 10, mpy + 14, 310, 360, K.mt, 'inf'));
+  if (mtorOn) L.push(recruited ? arrow(300, 336, 312, 360, K.mt, 'inf') + `<path d="M${mpx + 21} ${mpy + 8} C 288 326, 296 330, 301 338" fill="none" stroke="${K.mt}" stroke-width="2.4"/>` : arrow(mpx + 10, mpy + 14, 310, 360, K.mt, 'inf'));
   L.push(`<g class="hot" data-ph="5" tabindex="0" role="button" aria-label="Выход: липогенез: этап 5"><rect class="hl" x="258" y="356" width="150" height="36" rx="6" fill="transparent" stroke="none"/>
     <path d="M300 372 q6 -7 12 0 t12 0 t12 0" fill="none" stroke="${K.sr}" stroke-width="${srOn ? 2.4 : 1.4}" opacity="${srOn ? 1 : .4}"/>
     <text x="333" y="390" class="lbs" text-anchor="middle" fill="${srOn ? K.sr : '#94A3B8'}">мРНК SREBP-1c → липогенез</text></g>`);

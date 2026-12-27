@@ -353,7 +353,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  <div class="about">
   <h2>Как устроена клетка</h2>
   <p>Все механизмы разбираются в одной и той же клетке печени — гепатоците. У каждого пункта три режима. «Проследить»: путь воздействия по этапам. «Изменить условия»: одно воздействие в сравнении с контролем. «Найти причину»: состояние образца скрыто, причину ищут по результатам выбранных измерений. Если механизм изучен в другой клетке, это подписано как «окно в другую клетку».</p>
-  <p>Уровни величин качественные; числа приведены только там, где они взяты из первоисточника. У каждого состояния модели есть статус: <span class="st F">Ф</span> измерено в указанной системе, <span class="st V">В</span> вывод из измеренного, <span class="st M">М</span> допущение учебной модели. Система, в которой получены данные, указана в паспорте каждого этапа.</p>
+  <p>Числа приведены только там, где они взяты из первоисточника. У каждого состояния модели есть статус:  <span class="st F">Ф</span> измерено в указанной системе, <span class="st V">В</span> вывод из измеренного, <span class="st M">М</span> допущение учебной модели. Система, в которой получены данные, указана в паспорте каждого этапа.</p>
  </div>
  <footer class="foot">© 2026 Кафедра биологии и генетики, Медицинский университет Петровского. Учебные материалы курса «Молекулярная биология» (5–6 семестры).
 <!--views:start-->
@@ -816,7 +816,7 @@ function zoomSVG(s, cond) {
   return `<svg viewBox="0 0 330 300" xmlns="${NS}" role="img" aria-labelledby="s201zT"><title id="s201zT">Поверхность лизосомы: Rag, RHEB и mTORC1</title>${DEFS}${MDEF}
   <rect width="330" height="300" fill="#fff"/>
   <text x="12" y="22" class="lb">Поверхность лизосомы · увеличение</text>
-  <text x="12" y="40" class="lbs">сверху цитозоль; расположение условное</text>
+  <text x="12" y="40" class="lbs">сверху цитозоль</text>
   <rect x="6" y="146" width="318" height="16" fill="${K.lyz}"/><path d="M6 146 H324" stroke="${K.lyzS}" stroke-width="3"/><text x="318" y="158" class="tiny" text-anchor="end" fill="${K.lyzS}">просвет лизосомы</text>
   <rect x="44" y="136" width="58" height="10" rx="2" fill="#CBD5E1" stroke="#64748B"/><text x="73" y="158" class="tiny" text-anchor="middle">Ragulator</text>
   <circle cx="60" cy="120" r="14" fill="${ragA === 'GTP' ? K.rag : '#E2E8F0'}" stroke="${K.rag}"/><text x="60" y="123" class="pp" style="font-size:7.5px;fill:${ragA === 'GTP' ? '#fff' : '#334155'}">${ragA}</text>
@@ -837,7 +837,7 @@ function zoomSVG(s, cond) {
   ${meter(12, 230, s.ps6k, K.s6, 'p-S6K1 (T389)')}
   ${meter(12, 248, s.ptfeb, K.tf, 'p-TFEB (S211)')}
   ${meter(12, 266, s.tfn, K.tf, 'TFEB в ядре')}
-  <text x="12" y="294" class="tiny" fill="#64748B">шкала качественная; строки между собой не сравнивают</text></svg>`;
+  <text x="12" y="294" class="tiny" fill="#64748B">строки между собой не сравнивают</text></svg>`;
 }
 
 return {id: 'S201', order: 1, title: 'питание и голодание на лизосоме', q: 'Когда mTORC1 фосфорилирует субстраты, а когда доля TFEB в ядре растёт?',
@@ -1144,7 +1144,7 @@ function zoomSVG(s, cond) {
   return `<svg viewBox="0 0 330 300" xmlns="${NS}" role="img" aria-labelledby="s202zT"><title id="s202zT">ACC, малонил-CoA и CPT1</title>${DEFS}${MDEF}
   <rect width="330" height="300" fill="#fff"/>
   <text x="12" y="22" class="lb">ACC, малонил-CoA, CPT1 · увеличение</text>
-  <text x="12" y="40" class="lbs">расположение условное</text>
+  <text x="12" y="40" class="lbs"></text>
   <text x="12" y="68" class="lbs" fill="${K.acc}">ацетил-CoA</text>${arr(88, 64, 108, 64, 'acc')}
   <ellipse cx="134" cy="64" rx="24" ry="12" fill="${cOn ? '#FFEDD5' : '#F1F5F9'}" stroke="${cOn ? K.acc : K.mute}" stroke-width="2"/><text x="134" y="68" class="tiny" text-anchor="middle" font-weight="700">ACC</text>
   ${s.pacc >= 2 ? `<circle cx="150" cy="53" r="5" fill="${C.p}"/><text x="150" y="56.5" class="pp">P</text>` : ''}
@@ -1168,7 +1168,7 @@ function zoomSVG(s, cond) {
   ${meter(12, 230, s.mal, K.mal, 'Малонил-CoA')}
   ${meter(12, 248, s.cpt, K.cpt, 'Перенос через CPT1')}
   ${meter(12, 266, s.fao, '#7C2D12', 'Поток β-окисления')}
-  <text x="12" y="294" class="tiny" fill="#64748B">шкала качественная; строки между собой не сравнивают</text></svg>`;
+  <text x="12" y="294" class="tiny" fill="#64748B">строки между собой не сравнивают</text></svg>`;
 }
 return {id: 'S202', order: 2, title: 'энергетический заряд и окисление жирных кислот', q: 'Как рост AMP через AMPK и ACC снимает ингибирование CPT1?',
   sem: 'семинар 7 (вопросы 7.2, 7.3)', input: 'повышен расход ATP', route: 'energy', marker: [160, 324],
@@ -1490,7 +1490,7 @@ function zoom(s, cond) {
   ${meter(12, 226, s.tca_flux, '#7C3AED', 'Поток через цикл')}
   ${meter(12, 246, s.catap, CAT, 'Отток (катаплероз)')}
   ${meter(12, 266, s.gluconeo, GLC, 'Выход глюкозы')}
-  <text x="12" y="292" class="tiny" fill="#64748B">шкала качественная; строки между собой не сравнивают</text></svg>`;
+  <text x="12" y="292" class="tiny" fill="#64748B">строки между собой не сравнивают</text></svg>`;
 }
 
 return {id: 'S203', order: 3, title: 'анаплероз и глюконеогенез', q: 'Чем восполняется цикл, если из него уходит углерод?',
@@ -1807,7 +1807,7 @@ function zoom(s, cond) {
   ${meter(12, 226, s.sam, '#0F766E', 'SAM (субстрат)')}
   ${meter(12, 246, s.demeth, RM, 'Удаление метила')}
   ${meter(12, 266, s.turnover, '#64748B', 'Обновление нуклеосом')}
-  <text x="12" y="292" class="tiny" fill="#64748B">шкала качественная; строки между собой не сравнивают</text></svg>`;
+  <text x="12" y="292" class="tiny" fill="#64748B">строки между собой не сравнивают</text></svg>`;
 }
 
 return {id: 'S204', order: 4, title: 'метаболиты, хроматин и редокс', q: 'Почему содержание метаболита не определяет метку на гистоне?',
@@ -2149,7 +2149,7 @@ function zoomSVG(s, cond) {
   return `<svg viewBox="0 0 330 300" xmlns="${NS}" role="img" aria-labelledby="s205zT"><title id="s205zT">Кривая потребления O₂ и показатели митохондрий</title>${DEFS}
   <rect width="330" height="300" fill="#fff"/>
   <text x="12" y="22" class="lb">Респирометрия: OCR по этапам</text>
-  <text x="12" y="40" class="lbs">уровни качественные</text>
+  <text x="12" y="40" class="lbs"></text>
   <rect x="${a}" y="52" width="${b - a}" height="84" fill="#FEF3C7"/>
   <line x1="46" y1="54" x2="46" y2="134" stroke="#334155"/><line x1="46" y1="134" x2="318" y2="134" stroke="#334155"/>
   ${SEG.slice(1).map(([x]) => `<line x1="${x}" y1="56" x2="${x}" y2="134" stroke="#CBD5E1" stroke-dasharray="2 3"/>`).join('')}
@@ -2165,7 +2165,7 @@ function zoomSVG(s, cond) {
   ${meter(12, 233, s.leak, K.hp, 'H⁺ в обход синтазы')}
   ${meter(12, 250, s.hyd, K.sy, 'Гидролиз ATP синтазой')}
   ${meter(12, 267, s.imp, K.imp, 'Импорт в матрикс')}
-  <text x="12" y="294" class="tiny" fill="#64748B">шкала качественная; строки между собой не сравнивают</text></svg>`;
+  <text x="12" y="294" class="tiny" fill="#64748B">строки между собой не сравнивают</text></svg>`;
 }
 return {id: 'S205', order: 5, title: 'дыхание, Δψm и синтез ATP', q: 'Как перенос электронов связан с синтезом ATP и как различить блок синтазы и разобщение?',
   sem: 'семинар 9 (вопросы 9.1, 9.2)', input: 'добавки ADP и ингибиторов', route: null, marker: [612, 158],
@@ -2526,7 +2526,7 @@ function zoomSVG(s, cond) {
   ${meter(12, 230, s.ndh, K.ndh, 'NAD(P)H')}
   ${meter(12, 248, s.dpsi, K.dp, 'Δψm (TMRM)')}
   ${meter(12, 266, s.mpt, K.mpt, 'Открытие поры mPT')}
-  <text x="12" y="294" class="tiny" fill="#64748B">шкала качественная; строки между собой не сравнивают</text></svg>`;
+  <text x="12" y="294" class="tiny" fill="#64748B">строки между собой не сравнивают</text></svg>`;
 }
 return {id: 'S206', order: 6, title: 'Ca²⁺ из ЭПР: дегидрогеназы и перегрузка', q: 'Почему вход Ca²⁺ в митохондрию ускоряет метаболизм, а его избыток повреждает её?',
   sem: 'семинар 9 (вопрос 9.3)', input: 'вазопрессин присутствует', route: null, marker: [700, 212],
@@ -2878,7 +2878,7 @@ function zoomSVG(s, cond) {
   ${meter(12, 220, s.trl, K.rib, 'Синтез белков мтДНК')}
   ${meter(12, 238, s.c134, K.mt, 'Комплексы Ⅰ, Ⅲ, Ⅳ')}
   ${meter(12, 256, s.c2, K.nuc, 'Комплекс Ⅱ')}
-  <text x="12" y="290" class="tiny" fill="#64748B">шкала качественная; строки между собой не сравнивают</text></svg>`;
+  <text x="12" y="290" class="tiny" fill="#64748B">строки между собой не сравнивают</text></svg>`;
 }
 return {id: 'S207', order: 7, title: 'два генома и гетероплазмия',
   q: 'Почему дефект дыхательной цепи может быть вызван вариантом любого из двух геномов и почему эффект варианта мтДНК нелинеен по доле?',
@@ -3175,7 +3175,7 @@ function zoomSVG(s, cond) {
   ${meter(12, 204, s.atf6f, '#B45309', 'ATF6f (ATF6)')}
   ${meter(12, 226, s.misfold, '#8A4B43', 'Неправ. свёрнутые')}
   ${meter(12, 248, s.transl, '#C0564A', 'Инициация трансляции')}
-  <text x="12" y="286" class="tiny" fill="#64748B">шкала качественная; строки между собой не сравнивают</text></svg>`;
+  <text x="12" y="286" class="tiny" fill="#64748B">строки между собой не сравнивают</text></svg>`;
 }
 
 return {id: 'S208', order: 8, title: 'нагрузка ЭПР: ISR и UPR', q: 'Что происходит, когда нагрузка на ЭПР превышает ёмкость, и как различить три ветви ответа?',
@@ -3483,7 +3483,7 @@ function zoom(s, cond) {
   ${meter(12, 210, s.are, AR, 'Связывание с ARE')}
   ${meter(12, 230, s.gsh, '#0F766E', 'Глутатион')}
   ${meter(12, 250, s.p62, '#B45309', 'p62 (петля)')}
-  <text x="12" y="276" class="tiny" fill="#64748B">шкала качественная; строки между собой не сравнивают</text></svg>`;
+  <text x="12" y="276" class="tiny" fill="#64748B">строки между собой не сравнивают</text></svg>`;
 }
 
 return {id: 'S209', order: 9, title: 'электрофил и KEAP1–NRF2', q: 'Почему электрофил повышает содержание NRF2 без усиления транскрипции его гена?',
@@ -3754,7 +3754,7 @@ function zoomSVG(s, cond) {
   ${meter(12, 226, s.succ, '#7C3AED', 'Сукцинат и фумарат')}
   <text x="12" y="258" class="tiny" fill="#64748B">высокий HIF-1α при низком p300: белок</text>
   <text x="12" y="272" class="tiny" fill="#64748B">есть, активность ограничена FIH</text>
-  <text x="12" y="290" class="tiny" fill="#64748B">шкала качественная; строки не сравнивают</text></svg>`;
+  <text x="12" y="290" class="tiny" fill="#64748B">строки не сравнивают</text></svg>`;
 }
 
 return {id: 'S210', order: 10, title: 'кислород в дольке и HIF', q: 'Почему содержание HIF-α зависит от O₂ и как отличить снижение O₂ от утраты pVHL?',
@@ -3830,7 +3830,7 @@ const PH = [
   next: 'Мотив HPD J-белка стимулирует гидролиз ATP.',
   exp: 'Сворачивание модельного белка (люцифераза) in vitro с Hsp70, J-белком и NEF.',
   st: 'F', src: ['Laufen1999', 'Wentink2026'],
-  win: ['очищенные белки in vitro', 'Стадии цикла Hsp70 измерены in vitro на бактериальных DnaK, DnaJ, GrpE (Laufen 1999; Szabo 1994) и на Hsc70 и Hsp70 человека (Gässler 2001). В гепатоците цикл показан как качественная схема: компоненты консервативны, но концентрации и доли молекул не измерены.'],
+  win: ['очищенные белки in vitro', 'Стадии цикла Hsp70 измерены in vitro на бактериальных DnaK, DnaJ, GrpE (Laufen 1999; Szabo 1994) и на Hsc70 и Hsp70 человека (Gässler 2001). В гепатоците компоненты консервативны, но концентрации и доли молекул не измерены.'],
   concepts: ['C11.hsp70'], edges: [], route: ['seminar-11-route.html#ns-hsp70-jdp', 'Семинар 11 · J-белок и выбор субстрата'], sem: ['seminar-11.html#q1', 'Семинар 11, вопрос 11.1']},
  {id: 'P1', short: 'Гидролиз ATP', sig: 1, time: 'цикл', win: ['очищенные белки in vitro', 'этап измерен на очищенных белках (шапероны, ферменты убиквитинирования, протеасома); в гепатоците показан как качественная схема'],
   title: 'Мотив HPD стимулирует гидролиз ATP',
@@ -4028,7 +4028,7 @@ function zoomSVG(s, cond) {
   ${meter(12, 192, s.proteo, '#475569', 'Расщепление 26S')}
   ${meter(12, 214, s.ubx, '#7C3AED', 'Убиквитин на X')}
   <text x="12" y="248" class="tiny" fill="#334155">исход: ${fate}</text>
-  <text x="12" y="290" class="tiny" fill="#64748B">шкала качественная; строки между собой не сравнивают</text></svg>`;
+  <text x="12" y="290" class="tiny" fill="#64748B">строки между собой не сравнивают</text></svg>`;
 }
 
 return {id: 'S211', order: 11, title: 'Hsp70 и протеасома: сворачивание или деградация', q: 'Когда развёрнутый белок сворачивается заново, а когда разрушается протеасомой?',
@@ -4382,7 +4382,7 @@ function zoomSVG(s, cond) {
   ${meter(12, 220, s.ap, K.ap, 'Жёлтые точки')}
   ${meter(12, 238, s.al, K.al, 'Красные точки')}
   ${meter(12, 256, s.deg, '#57534E', 'Расщепление груза')}
-  <text x="12" y="290" class="tiny" fill="#64748B">шкала качественная; строки между собой не сравнивают</text></svg>`;
+  <text x="12" y="290" class="tiny" fill="#64748B">строки между собой не сравнивают</text></svg>`;
 }
 return {id: 'S212', order: 12, title: 'аутофагический поток при голодании', q: 'Как в гепатоците при голодании индуцируется аутофагия, груз доставляется в лизосому и расщепляется, а продукты расщепления снова активируют mTORC1?',
   sem: 'семинары 11 и 7 (вопросы 11.4, 7.4)', input: 'аминокислоты удалены (голодание)', route: 'starvation', marker: [178, 288],
@@ -4685,7 +4685,7 @@ function locusSVG(s, cond) {
   return `<svg viewBox="0 0 330 300" xmlns="${NS}" role="img" aria-labelledby="locT"><title id="locT">Внешняя мембрана митохондрии: метка и удаление</title>${DEFS}
   <rect width="330" height="300" fill="#fff"/>
   <text x="12" y="22" class="lb">Поверхность митохондрии · увеличение</text>
-  <text x="12" y="40" class="lbs">взаимное расположение условное</text>
+  <text x="12" y="40" class="lbs"></text>
   <rect x="0" y="120" width="330" height="12" fill="${dead ? '#F1F5F9' : '#E9D3C2'}"/>
   <line x1="0" y1="120" x2="330" y2="120" stroke="${dead ? '#94A3B8' : '#B4806A'}" stroke-width="2"/>
   <text x="318" y="176" class="tiny" text-anchor="end">внешняя мембрана митохондрии</text>
@@ -4700,7 +4700,7 @@ function locusSVG(s, cond) {
   ${meter(12, 220, s.ubtag, '#CA8A04', 'Убиквитиновая метка')}
   ${meter(12, 240, s.recep, '#0B5E8E', 'Рецепторы на метке')}
   ${meter(12, 260, s.redp, '#DC2626', 'Доставка в лизосому')}
-  <text x="12" y="290" class="tiny" fill="#64748B">шкала качественная; строки между собой не сравнивают</text></svg>`;
+  <text x="12" y="290" class="tiny" fill="#64748B">строки между собой не сравнивают</text></svg>`;
 }
 return {id: 'S213', order: 13, title: 'митохондрия без потенциала: PINK1–Parkin', q: 'Как митохондрия без потенциала получает метку и удаляется, а соседние — нет?',
   sem: 'семинар 12 (вопрос 12.2)', input: 'потеря потенциала (CCCP)', route: 'mitophagy', marker: [688, 346],
@@ -4978,7 +4978,7 @@ function locusSVG(s, cond) {
   return `<svg viewBox="0 0 330 300" xmlns="${NS}" role="img" aria-labelledby="locT"><title id="locT">Мембрана лизосомы: повреждение, ремонт и удаление</title>${DEFS}
   <rect width="330" height="300" fill="#fff"/>
   <text x="12" y="22" class="lb">Лизосома · увеличение</text>
-  <text x="12" y="40" class="lbs">взаимное расположение условное</text>
+  <text x="12" y="40" class="lbs"></text>
   <circle cx="110" cy="104" r="46" fill="${acid ? '#F1E3F3' : '#F7F2F8'}" stroke="${dam ? '#B45309' : '#8BA35A'}" stroke-width="2.4" ${dam ? 'stroke-dasharray="8 5"' : ''}/>
   <text x="110" y="100" class="tiny" text-anchor="middle" fill="${acid ? '#8BA35A' : '#B45309'}">${acid ? 'pH≈4,5' : s._ph >= 4 ? 'pH повышен' : 'pH растёт'}</text>
   <text x="110" y="114" class="tiny" text-anchor="middle">LAMP1</text>
@@ -4991,7 +4991,7 @@ function locusSVG(s, cond) {
   ${meter(12, 220, s.lyso, '#DC2626', 'Кислый сигнал')}
   ${meter(12, 240, s.casm, '#0F766E', 'LC3 на мембране')}
   ${meter(12, 260, s.tfebN, '#B45309', 'TFEB в ядре')}
-  <text x="12" y="290" class="tiny" fill="#64748B">шкала качественная; строки между собой не сравнивают</text></svg>`;
+  <text x="12" y="290" class="tiny" fill="#64748B">строки между собой не сравнивают</text></svg>`;
 }
 return {id: 'S214', order: 14, title: 'повреждённая лизосома: ремонт, лизофагия, TFEB', q: 'Когда гепатоцит лизосому ремонтирует, когда удаляет и какими путями восстанавливает пул лизосом?',
   sem: 'семинар 12 (вопрос 12.3)', input: 'повреждение мембраны (LLOMe)', route: null, marker: [716, 280],
@@ -5272,7 +5272,7 @@ function locusSVG(s, cond) {
   ${meter(12, 216, s.cyto, '#7C3AED', 'NHK в цитозоле')}
   ${meter(12, 236, s.erlad, '#8BA35A', 'ERLAD (полимеры)')}
   ${meter(12, 256, s.autoph, '#0F766E', 'Аутофагия (полимеры)')}
-  <text x="12" y="288" class="tiny" fill="#64748B">шкала качественная; строки между собой не сравнивают</text></svg>`;
+  <text x="12" y="288" class="tiny" fill="#64748B">строки между собой не сравнивают</text></svg>`;
 }
 return {id: 'S215', order: 15, title: 'α1-антитрипсин: ERAD или аутофагия', q: 'Почему несвёрнутый α1-антитрипсин расщепляется протеасомой, а полимеры Z удаляются в лизосоме?',
   sem: 'семинары 11 и 12 (вопросы 11.3, 12.4)', input: 'несвёрнутый белок в ЭПР', route: null, marker: [620, 196],

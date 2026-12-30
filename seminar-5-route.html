@@ -517,16 +517,19 @@ function bindQuiz(l,prefix='quiz'){
 }
 function renderLesson(l){
  const i=CONTENT.lessons.indexOf(l);current=l.id;
- $('main').innerHTML=`<article class="card"><div class="eyebrow">${esc(CONTENT.sections[l.section][0])} · шаг ${i+1} из ${CONTENT.lessons.length}</div><h1>${esc(l.title)}</h1><p class="lead">${rt(l.lead)}</p><section class="widget" id="widget"><div class="status" id="widget-status"></div><h2 id="widget-title"></h2><div id="widget-controls"></div><div id="widget-drawing"></div><div id="widget-result" aria-live="polite"></div></section><h2>Что происходит</h2><div class="mechanism">${l.mechanism.map(x=>`<div>${rt(x)}</div>`).join('')}</div><div class="reading">${parsHtml(l)}</div>${quizHtml(l)}${sourcesHtml(l)}</article><div class="next-row"><button id="prev"${i===0?' disabled':''}>← Назад</button><button class="primary" id="next">${i<CONTENT.lessons.length-1?'Следующий шаг →':'Перейти к проверке →'}</button></div><footer>Кафедра биологии и генетики · Медицинский университет Петровского · курс «Молекулярная биология», 5–6 семестры</footer>`;
+ $('main').innerHTML=`<article class="card"><div class="eyebrow">${esc(CONTENT.sections[l.section][0])} · шаг ${i+1} из ${CONTENT.lessons.length}</div><h1 id="step-h">${esc(l.title)}</h1><p class="lead">${rt(l.lead)}</p><section class="widget" id="widget" aria-labelledby="step-h"><div class="status" id="widget-status"></div><h2 id="widget-title" hidden></h2><div id="widget-controls"></div><div id="widget-drawing"></div><div id="widget-result" aria-live="polite"></div></section><h2>Что происходит</h2><div class="mechanism">${l.mechanism.map(x=>`<div>${rt(x)}</div>`).join('')}</div><div class="reading">${parsHtml(l)}</div>${quizHtml(l)}${sourcesHtml(l)}</article><div class="next-row"><button id="prev"${i===0?' disabled':''}>← Назад</button><button class="primary" id="next">${i<CONTENT.lessons.length-1?'Следующий шаг →':'Перейти к проверке →'}</button></div><footer>Кафедра биологии и генетики · Медицинский университет Петровского · курс «Молекулярная биология», 5–6 семестры</footer>`;
  $('prev').onclick=()=>navigate(CONTENT.lessons[i-1].id);$('next').onclick=()=>navigate(i<CONTENT.lessons.length-1?CONTENT.lessons[i+1].id:'exam');bindQuiz(l);initWidget(l);
 }
 /* ДНК на октамере: около 1,65 витка; вход и выход рядом, по обе стороны от оси (аудит 25.12.2026) */
 const wrapPt=(cx,cy,rx,ry,t,bulge)=>{const a=t*Math.PI/180,k=.97+.13*(t-63)/594+(bulge?.17*Math.exp(-(((t-bulge)/13)**2)):0);return [cx+Math.sin(a)*rx*k,cy-Math.cos(a)*ry*k];};
 const wrapSeg=(cx,cy,rx,ry,a,b,bulge)=>{let s='';for(let t=a;t<=b+.01;t+=6){const p=wrapPt(cx,cy,rx,ry,t,bulge);s+=`${t===a?'M':'L'}${p[0].toFixed(1)} ${p[1].toFixed(1)} `;}return s;};
 function dnaWrap(cx,cy,rx,ry,L,bulge){const p=wrapPt(cx,cy,rx,ry,63,bulge),q=wrapPt(cx,cy,rx,ry,657,bulge),y=cy-ry-42;return `M${cx-L} ${y} C${cx-L*.3} ${y} ${p[0]-34} ${p[1]-52} ${p[0].toFixed(1)} ${p[1].toFixed(1)} `+wrapSeg(cx,cy,rx,ry,63,657,bulge).replace('M','L')+`C${q[0]+36} ${q[1]-52} ${cx+L*.3} ${y} ${cx+L} ${y}`;}
+/* одно название на шаг (30.12.2026): заголовка над рисунком нет; у этих рисунков название начинает пояснение */
+const FIG_LEAD = {"recruitment": "Активности NuRD"};
+function figLead(l) { const t = FIG_LEAD[l.id], r = t && document.querySelector('#widget-result .result'); if (r) (r.querySelector('p') || r).prepend(t + '. '); }
 function initWidget(l){
  const kind=l.widget,s=state[l.id]||(state[l.id]={});const set=(title,status,controls)=>{$('widget-title').textContent=title;$('widget-status').textContent=status;$('widget-controls').innerHTML=controls;};
- const out=(drawing,text)=>{$('widget-drawing').innerHTML=drawing;$('widget-result').innerHTML=text;};
+ const out=(drawing,text)=>{$('widget-drawing').innerHTML=drawing;$('widget-result').innerHTML=text;figLead(l);};
  const onRange=(id,fn)=>{$(id).oninput=()=>{$(id+'-value').textContent=$(id).value;fn(Number($(id).value));};};
  const onSelect=(id,fn)=>{$(id).onchange=()=>fn(Number($(id).value));};
  const onGroup=(id,fn)=>{$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));fn(Number(b.dataset.choice));});};

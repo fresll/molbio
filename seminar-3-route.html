@@ -622,10 +622,10 @@ function practiceRow(l) {
 }
 function renderLesson(l) {
   const i = lessonIndex(l.id), N = CONTENT.lessons.length; current = l.id;
-  $('main').innerHTML = `<article class="card" id="step"><div class="eyebrow">${esc(CONTENT.sections[l.section].title)} · ${esc(fmt(U.step_of, {i: i + 1, n: N}))}</div><h1>${esc(l.title)}</h1>` +
+  $('main').innerHTML = `<article class="card" id="step"><div class="eyebrow">${esc(CONTENT.sections[l.section].title)} · ${esc(fmt(U.step_of, {i: i + 1, n: N}))}</div><h1 id="step-h">${esc(l.title)}</h1>` +
     `<p class="lead">${l.lead.map(x => rt(x)).join(' ')}</p>` +
     `<nav class="jump" aria-label="${esc(U.jump_label)}"><a href="#" data-jump="widget">${esc(U.jump_scheme)}</a><a href="#" data-jump="reading">${esc(U.jump_text)}</a><a href="#" data-jump="quiz-${l.id}">${esc(U.jump_quiz)}</a><a href="#" data-jump="src-${l.id}">${esc(U.jump_src)}</a></nav>` +
-    `<section class="widget" id="widget" aria-labelledby="widget-title"><div class="status" id="widget-status"></div><h2 id="widget-title"></h2><div id="widget-controls"></div><div id="widget-drawing"></div><div id="widget-result" aria-live="polite"></div></section>` +
+    `<section class="widget" id="widget" aria-labelledby="step-h"><div class="status" id="widget-status"></div><h2 id="widget-title" hidden></h2><div id="widget-controls"></div><div id="widget-drawing"></div><div id="widget-result" aria-live="polite"></div></section>` +
     `<h2>${esc(U.what_happens)}</h2><div class="mechanism">${l.mechanism.map(x => `<div>${rt(x)}</div>`).join('')}</div>` +
     `<div class="reading" id="reading">${paragraphsHtml(l)}</div>` +
     `` +
@@ -636,11 +636,14 @@ function renderLesson(l) {
   $('main').querySelectorAll('[data-jump]').forEach(a => a.onclick = e => { e.preventDefault(); const el = $(a.dataset.jump); if (el) { if (el.tagName === 'DETAILS') el.open = true; el.scrollIntoView({block: 'start'}); const f = el.querySelector('button,summary,a'); if (f) f.focus({preventScroll: true}); } });
   bindQuiz(l); initWidget(l);
 }
+/* одно название на шаг (30.12.2026): заголовка над рисунком нет; у этих рисунков название начинает пояснение */
+const FIG_LEAD = {"phospholamban": "Кардиомиоцит мыши: доля pSer16-PLN и спад Ca²⁺-транзиента"};
+function figLead(l) { const t = FIG_LEAD[l.id], r = t && document.querySelector('#widget-result .result'); if (r) (r.querySelector('p') || r).prepend(t + '. '); }
 function initWidget(l) {
   const w = l.widget, fn = W[w.kind], s = state[l.id] || (state[l.id] = {});
   if (!fn) { $('widget-title').textContent = w.title; return; }
   const set = (title, status, controls) => { $('widget-title').textContent = title; $('widget-status').textContent = status; $('widget-controls').innerHTML = controls; };
-  const out = (drawing, text) => { $('widget-drawing').innerHTML = drawing; $('widget-result').innerHTML = text; };
+  const out = (drawing, text) => { $('widget-drawing').innerHTML = drawing; $('widget-result').innerHTML = text; figLead(l); };
   const onRange = (id, f) => { $(id).oninput = () => { $(id + '-value').textContent = $(id).value + ($(id).dataset.unit || ''); f(Number($(id).value)); }; };
   const onSelect = (id, f) => { $(id).onchange = () => f(Number($(id).value)); };
   const onCheck = (id, f) => { $(id).onchange = () => f($(id).checked); };

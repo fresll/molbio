@@ -868,10 +868,20 @@ const BIS = (() => {
   const K4 = Math.pow(0.5, 4), KF = { none: 0, weak: 0.8, strong: 1.2 };
   const f = (A, s, k1) => s + k1 * A * A * A * A / (K4 + A * A * A * A) - A;
   function relax(A, s, k1, T = 120, dt = 0.02){ for (let t = 0; t < T; t += dt) A = Math.max(0, A + f(A, s, k1) * dt); return A; }
-  /* стационарные состояния при данном s: все корни f(A) = 0 на [0, 2.2] */
-  function roots(s, k1){ const r = []; let prev = f(0, s, k1); if (Math.abs(prev) < 1e-9) r.push(0);
-    for (let A = 0.002; A < 2.2; A += 0.002){ const v = f(A, s, k1); if (prev * v < 0) r.push(A - 0.001); prev = v; } return r; }
-  return { KF, f, relax, roots, SMAX: 0.6, HIGH: 0.6 };
+  /* стационарные состояния. Вход, при котором активность A стационарна: s = g(A) = A − k1·A⁴/(K⁴ + A⁴); без петли A = s.
+     g не больше одного раза растёт, убывает и снова растёт, поэтому между складками (g′ = 0) корень не больше чем один:
+     его находят делением отрезка пополам, корень на границе берут как есть, общий корень соседних участков — один раз */
+  const g = (A, k1) => A - k1 * A * A * A * A / (K4 + A * A * A * A), dg = (A, k1) => 1 - 4 * k1 * K4 * A * A * A / Math.pow(K4 + A * A * A * A, 2);
+  function zero(u, a, b){ const up = u(b) > u(a); for (let i = 0; i < 60; i++){ const m = (a + b) / 2; if ((u(m) < 0) === up) a = m; else b = m; } return (a + b) / 2; }
+  function folds(k1){ const c = Math.pow(0.6 * K4, 0.25); return dg(c, k1) < 0 ? [zero(A => dg(A, k1), 0, c), zero(A => dg(A, k1), c, 3)] : []; }
+  function roots(s, k1){ if (!k1) return [s];
+    const u = A => g(A, k1) - s, e = [0, ...folds(k1), s + k1 + 1], r = [];
+    for (let i = 1; i < e.length; i++){ const ua = u(e[i - 1]), ub = u(e[i]), x = ua === 0 ? e[i - 1] : ub === 0 ? e[i] : ua * ub < 0 ? zero(u, e[i - 1], e[i]) : null;
+      if (x !== null && !r.some(y => Math.abs(y - x) < 1e-6)) r.push(x); }
+    return r; }
+  /* устойчиво, если f′(A) = −g′(A) < 0; на самой складке (g′ = 0) состояние неустойчиво */
+  const stable = (A, k1) => dg(A, k1) > 1e-6;
+  return { KF, f, relax, roots, folds, stable, SMAX: 0.6, HIGH: 0.6 };
 })();
 const NET = (() => {
   const P = { irsSel: 0.35, fb: 0.35, Km: 0.2, Kf: 0.6, nf: 4, Kp: 0.3, np: 1.5, aktAmpk: 0.35, ampkMt: 0.85 };
@@ -1138,7 +1148,7 @@ W.bistable = ({S, s, set, out, onGroup, onRange}) => {
   const draw = () => {
     const sv = s.p / 100 * BIS.SMAX;
     s.A = BIS.relax(s.A, sv, k1()); s.trail.push([s.p, s.A]); if (s.trail.length > 80) s.trail.shift();
-    const br = []; for (let q = 0; q <= 100; q += 1){ const r = BIS.roots(q / 100 * BIS.SMAX, k1()); r.forEach(A => { const st = BIS.f(A + 0.01, q / 100 * BIS.SMAX, k1()) < 0 && BIS.f(Math.max(0, A - 0.01), q / 100 * BIS.SMAX, k1()) >= 0; br.push([q, A, st]); }); }
+    const br = []; for (let q = 0; q <= 100; q += 1){ const r = BIS.roots(q / 100 * BIS.SMAX, k1()); r.forEach(A => br.push([q, A, BIS.stable(A, k1())])); }
     const W0 = 640, H0 = 300, x0 = 70, x1 = 610, y0 = 250, y1 = 30, X = q => x0 + q / 100 * (x1 - x0), Y = a => y0 - Math.min(a, 2) / 2 * (y0 - y1);
     let d = line(x0, y0, x1, y0, '#7f97ab', 1.5) + line(x0, y1, x0, y0, '#7f97ab', 1.5) + tx((x0 + x1) / 2, H0 - 12, S.x, 16) + tx(x0, 18, S.y, 15, 'start');
     br.forEach(([q, A, st]) => { d += circ(X(q).toFixed(1), Y(A).toFixed(1), st ? 2.4 : 1.6, st ? C4.teal : '#9aa7b3'); });

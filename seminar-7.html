@@ -1341,7 +1341,8 @@ function adPool(r){ const amp = AK * r * r, s = 1 + r + amp; return { atp: 1 / s
 /* =====================================================================
    Вопрос 3. ACC — малонил-CoA — CPT1: синтез или β-окисление
    Общая схема: цитоплазма сверху, митохондрия снизу (наружная и внутренняя мембраны).
-   Карнитиновый челнок: ацил-CoA →(CPT1)→ ацилкарнитин →(CACT)→ матрикс →(CPT2)→ ацил-CoA → β-окисление.
+   Карнитиновый челнок: ацил-CoA →(CPT1)→ ацилкарнитин →(CACT)→ матрикс →(CPT2)→ ацил-CoA → β-окисление;
+   свободный карнитин матрикса (второй продукт CPT2) →(CACT, обмен один к одному)→ наружу, к CPT1.
    3b — базовый: AMPK и цитрат;  3a — ткань, длина цепи, генотипы, этомоксир, мысленный эксперимент без торможения CPT1
    ===================================================================== */
 function mitoSVG(K, adv){
@@ -1352,9 +1353,9 @@ function mitoSVG(K, adv){
   <rect class="cyto" width="600" height="420"/>
   <text class="area" x="16" y="24">${t('lbl_cytosol')}</text>
   <rect class="mito" x="14" y="240" width="572" height="172" rx="56"/>
-  <rect class="mito2" x="30" y="284" width="540" height="116" rx="44"/>
+  <rect class="mito2" x="30" y="292" width="540" height="108" rx="44"/>
   <text class="lbl" x="584" y="232" font-size="11" fill="var(--muted)" style="text-anchor:end">${t('s3_omm')}</text>
-  <text class="lbl" x="560" y="270" font-size="11" fill="var(--muted)" style="text-anchor:end">${t('s3_imm')}</text>
+  <text class="lbl" x="560" y="278" font-size="11" fill="var(--muted)" style="text-anchor:end">${t('s3_imm')}</text>
   <text class="area" x="58" y="376">${t('s3_matrix_lbl')}</text>
   ${BX('s' + K + '_citB', 30, 40, 90, 26, t('s3_cit_lbl'), 'citrate', 12.5)}
   ${adv ? `<text class="lbl-l" x="126" y="53" font-size="12" font-weight="600">${t('s3a_ins')}</text>` : ''}
@@ -1374,12 +1375,15 @@ function mitoSVG(K, adv){
   ${E('s' + K + '_eM', 'M217 241 L263 241', 'inh', K)}
   <g id="s${K}_m2">${M2.map(([x, y]) => dia(x, y)).join('')}</g>
   ${BX('s' + K + '_c1', 270, 228, 64, 26, 'CPT1', 'cpt1', 13)}
-  ${BX('s' + K + '_ca', 270, 272, 64, 26, 'CACT', 'cact', 13)}
-  ${BX('s' + K + '_c2', 340, 292, 64, 26, 'CPT2', 'cpt2', 13)}
+  ${BX('s' + K + '_ca', 270, 279, 64, 26, 'CACT', 'cact', 13)}
+  ${BX('s' + K + '_c2', 348, 300, 64, 26, 'CPT2', 'cpt2', 13)}
+  <!-- обмен через CACT: ацилкарнитин в матрикс, свободный карнитин из матрикса; от CPT2 — в запас карнитина матрикса -->
+  <g fill="none" stroke-width="2"><path d="M284 258 V271 M284 308 V318" stroke="var(--carn)"/><path d="M320 325 V313 M320 276 V263 M345 312 H333" stroke="var(--muted)"/></g>
+  <path d="M279.500 270 h9 l-4.500 7 z M279.500 317 h9 l-4.500 7 z" fill="var(--carn)"/><path d="M315.500 314 h9 l-4.500 -7 z M315.500 264 h9 l-4.500 -7 z M334 307.500 v9 l-7 -4.500 z" fill="var(--muted)"/>
   <g id="s${K}_eto" class="fade" opacity="0"><rect x="262" y="206" width="80" height="18" rx="9" class="drug"/><text x="302" y="215.5" class="lbl" font-size="11" font-weight="700" style="fill:#fff">${t('s3a_eto_tag')}</text></g>
-  <path id="s${K}_ox" class="flux" d="M407 305 H430 V340 H492" stroke="var(--acyl)" stroke-width="2"/><path id="s${K}_oxh" d="M491 329 L510 340 L491 351 z" fill="var(--acyl)"/>
-  <text class="lbl" x="484" y="319" font-size="12.5" font-weight="700">${t('s3_box')}</text>
-  <text class="lbl" id="s${K}_out" x="452" y="366" font-size="12">${t('s3_out')}</text>
+  <path id="s${K}_ox" class="flux" d="M415 313 H434 V346 H492" stroke="var(--acyl)" stroke-width="2"/><path id="s${K}_oxh" d="M491 335 L510 346 L491 357 z" fill="var(--acyl)"/>
+  <text class="lbl" x="492" y="325" font-size="12.5" font-weight="700">${t('s3_box')}</text>
+  <text class="lbl" id="s${K}_out" x="452" y="373" font-size="12">${t('s3_out')}</text>
   <g id="s${K}_car"></g><g id="s${K}_pp"></g>` };
 }
 function mitoParticles(K, n){
@@ -1393,9 +1397,26 @@ function mitoParticles(K, n){
     if (o.fromFAS && Math.random() < o.fromFAS){ p.x = 112; p.y = 178; p.vx = 40 + Math.random() * 20; p.vy = (Math.random() - .5) * 20; }
     else { p.x = 220 + Math.random() * 230; p.y = 72 + Math.random() * 16; p.vx = (Math.random() - .5) * 30; p.vy = 14 + Math.random() * 16; }
   }
-  function carnitine(){
-    const c = document.createElementNS(NS, 'circle'); c.setAttribute('r', 3.2); c.setAttribute('fill', 'none'); c.setAttribute('stroke', 'var(--muted)'); c.setAttribute('stroke-width', 1.6);
-    car.appendChild(c); C.push({ c, x: 290, y: 300, a: 1 });
+  /* Карнитин сохраняется: 5 молекул у CPT1 и 4 в матриксе. CPT1 берёт свободный карнитин на цитозольной стороне, CACT меняет ацилкарнитин на карнитин матрикса один к одному, CPT2 возвращает карнитин в запас матрикса */
+  const OUT = [[356, 231], [372, 225], [388, 231], [404, 225], [420, 231]], MAT = [[304, 337], [322, 341], [340, 336], [358, 341]];
+  for (let i = 0; i < 9; i++){
+    const c = document.createElementNS(NS, 'circle'); c.setAttribute('r', 3.4); c.setAttribute('fill', 'none'); c.setAttribute('stroke', 'var(--muted)'); c.setAttribute('stroke-width', 1.8); car.appendChild(c);
+    const side = i < 5 ? 'out' : 'mat', k = i < 5 ? i : i - 5, s = (i < 5 ? OUT : MAT)[k]; C.push({ c, st: side, side, k, x: s[0], y: s[1], w: [] });
+  }
+  /* ход по ломаной w со скоростью v; true — путь пройден */
+  function go(p, v, dt){
+    let d = v * dt;
+    while (p.w.length && d > 0){ const [x, y] = p.w[0], l = Math.hypot(x - p.x, y - p.y); if (l <= d){ p.x = x; p.y = y; p.w.shift(); d -= l; } else { p.x += (x - p.x) * d / l; p.y += (y - p.y) * d / l; d = 0; } }
+    return !p.w.length;
+  }
+  const place = side => { const S = side === 'out' ? OUT : MAT; return S.findIndex((s, k) => !C.some(q => q.side === side && q.k === k)); };
+  const free = side => C.find(q => q.st === side);
+  function paint(){
+    for (const p of P){
+      p.c.setAttribute('cx', p.x.toFixed(1)); p.c.setAttribute('cy', p.y.toFixed(1)); p.c.setAttribute('opacity', Math.max(0, p.a).toFixed(2));
+      p.c.setAttribute('fill', p.kind === 'C' ? 'var(--carn)' : p.kind === 'M' ? 'var(--aa)' : 'var(--acyl)');
+    }
+    for (const q of C){ q.c.setAttribute('cx', q.x.toFixed(1)); q.c.setAttribute('cy', q.y.toFixed(1)); q.c.setAttribute('opacity', q.st === 'bound' ? 0 : 1); }
   }
   function tick(dt, o){
     for (const p of P){
@@ -1405,29 +1426,41 @@ function mitoParticles(K, n){
         if (p.x > 462) p.vx = -Math.abs(p.vx);
         if (p.y < 70) p.vy = Math.abs(p.vy);
         if (p.y > 206){
-          if (p.kind === 'L' && Math.abs(p.x - 302) < 28 && Math.random() < o.cpt1 * 6 * dt){ p.st = 'cpt1'; p.x = 302; }
-          else if (p.kind === 'M' && p.x > 380 && Math.random() < o.mcfa * 6 * dt){ p.st = 'mdown'; }
-          else if (p.y > 212){ p.y = 212; p.vy = -(10 + Math.random() * 20); p.vx = (Math.random() - .5) * 50; }
+          let q;
+          if (p.kind === 'L' && Math.abs(p.x - 302) < 28 && Math.random() < o.cpt1 * 6 * dt && !P.some(z => z.st === 'cpt1') && P.filter(z => z.st === 'ims').length < 2 && (q = free('out'))){
+            p.st = 'cpt1'; p.w = [[297, 222]]; p.q = q; q.st = 'move'; q.side = 'bound'; q.w = [[310, 222]];
+          }
+          else if (p.kind === 'M' && p.x > 426 && Math.random() < o.mcfa * 30 * dt){ p.st = 'mdown'; }
+          else if (p.y > 212){ p.y = 212; p.vy = -(10 + Math.random() * 20); p.vx = (Math.random() - .5) * 50 + (p.kind === 'M' ? 18 : 0); }
         } else if (Math.random() < .6 * dt) p.vy += 14;
-      } else if (p.st === 'cpt1'){
-        p.y += 34 * dt; if (p.y > 254) p.kind = 'C';
-        if (p.y > 272){ p.st = 'cact'; }
-      } else if (p.st === 'cact'){
-        p.y += 30 * dt; if (p.y > 304){ p.st = 'mat'; carnitine(); }
+      } else if (p.st === 'cpt1'){                     /* цитозольная сторона CPT1: ацил переходит с CoA на карнитин */
+        const a = go(p, 50, dt), b = go(p.q, 110, dt);
+        if (a && b){ p.kind = 'C'; p.q.st = 'bound'; p.st = 'ims'; p.w = [[284, 238], [284, 266]]; }
+      } else if (p.st === 'ims'){                      /* ацилкарнитин у CACT ждёт карнитин матрикса */
+        if (go(p, 45, dt) && !P.some(z => z.st === 'cact')){
+          if (!p.r){ const q = free('mat'); if (q){ p.r = q; q.st = 'move'; q.w = [[320, 316]]; } }
+          else if (go(p.r, 60, dt)){ p.st = 'cact'; p.w = [[284, 316]]; p.r.w = [[320, 266]]; }
+        }
+      } else if (p.st === 'cact'){                     /* обмен один к одному: встречный ход с одной скоростью */
+        const a = go(p, 55, dt), b = go(p.r, 55, dt);
+        if (a && b){ const k = place('out'), q = p.r; q.side = 'out'; q.k = k; q.st = 'back'; q.w = [[344, 262], [344, 232], OUT[k]]; p.r = null; p.st = 'mat'; p.w = [[284, 354], [380, 354], [380, 320]]; }
       } else if (p.st === 'mat'){
-        p.x += 50 * dt; p.y += (305 - p.y) * 3 * dt; if (p.x > 352) p.kind = 'L';
-        if (p.x > 404) p.st = 'box';
+        if (go(p, 75, dt)){                            /* CPT2: ацил переходит на CoA матрикса, карнитин освобождается */
+          const q = p.q, k = place('mat'); p.kind = 'L'; p.q = null; q.x = 348; q.y = 312; q.side = 'mat'; q.k = k; q.st = 'back'; q.w = [[332, 318], MAT[k]]; p.st = 'c2'; p.w = [[414, 313]];
+        }
+      } else if (p.st === 'c2'){
+        if (go(p, 50, dt)) p.st = 'box';
       } else if (p.st === 'mdown'){
-        p.y += 40 * dt; if (p.y > 300){ p.st = 'box'; p.y = 305; }
+        p.y += 40 * dt; if (p.y > 308){ p.st = 'box'; p.y = 313; }
       } else if (p.st === 'box'){
-        p.x += 55 * dt; p.y += (340 - p.y) * 1.6 * dt; p.a -= .7 * dt;
+        p.x += 55 * dt; p.y += (346 - p.y) * 1.6 * dt; p.a -= .7 * dt;
         if (p.a <= 0 || p.x > 500) spawn(p, o);
       }
-      p.c.setAttribute('cx', p.x.toFixed(1)); p.c.setAttribute('cy', p.y.toFixed(1)); p.c.setAttribute('opacity', Math.max(0, p.a).toFixed(2));
-      p.c.setAttribute('fill', p.kind === 'C' ? 'var(--carn)' : p.kind === 'M' ? 'var(--aa)' : 'var(--acyl)');
     }
-    for (let i = C.length - 1; i >= 0; i--){ const q = C[i]; q.y -= 26 * dt; q.a -= .9 * dt; q.c.setAttribute('cx', q.x); q.c.setAttribute('cy', q.y.toFixed(1)); q.c.setAttribute('opacity', Math.max(0, q.a).toFixed(2)); if (q.a <= 0){ q.c.remove(); C.splice(i, 1); } }
+    for (const q of C) if (q.st === 'back' && go(q, 60, dt)) q.st = q.side;
+    paint();
   }
+  paint();
   return { tick, respawnAll(o){ P.forEach(p => { if (p.st === 'cyto') p.kind = o.medium ? 'M' : 'L'; }); } };
 }
 function mitoLegend(adv){
@@ -1446,10 +1479,10 @@ function mitoDraw(K, o){
   setBoxState(p + '_a2', o.acc2 > .4 ? 'on' : 'inh'); setOp(p + '_a2P', o.p2 ? 1 : 0);
   setBoxState(p + '_amp', o.ampk > .5 ? 'on' : null); setEdge(p + '_eA1', o.ampkEff); setEdge(p + '_eA2', o.ampkEff);
   setEdge(p + '_eM', o.inh);
-  setBoxState(p + '_c1', o.cpt1 > .5 ? 'on' : 'inh'); setBoxState(p + '_ca', o.oxL > .3 ? 'on' : null); setBoxState(p + '_c2', o.oxL > .3 ? 'on' : null);
+  setBoxState(p + '_c1', o.cpt1 > .5 ? 'on' : 'inh'); const sh = o.oxL > .3 && !o.medium; setBoxState(p + '_ca', sh ? 'on' : null); setBoxState(p + '_c2', sh ? 'on' : null);   /* октаноат идёт мимо челнока */
   setBoxState(p + '_fas', o.syn > .4 ? 'on' : null);
   const s = $(p + '_syn'); s.setAttribute('stroke-width', (1.5 + 9 * o.syn).toFixed(1)); s.style.opacity = (.25 + .75 * o.syn).toFixed(2);
-  const x = $(p + '_ox'); x.setAttribute('stroke-width', (1.5 + 9 * o.ox).toFixed(1)); x.style.opacity = (.25 + .75 * o.ox).toFixed(2); $(p + '_oxh').style.opacity = x.style.opacity;
+  const x = $(p + '_ox'); x.setAttribute('d', o.medium ? 'M434 308 V346 H492' : 'M415 313 H434 V346 H492'); x.setAttribute('stroke-width', (1.5 + 9 * o.ox).toFixed(1)); x.style.opacity = (.25 + .75 * o.ox).toFixed(2); $(p + '_oxh').style.opacity = x.style.opacity;
 }
 
 (function(){

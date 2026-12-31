@@ -985,7 +985,10 @@ const on=(P,u)=>{const p=way(P,u),a=way(P,Math.max(0,u-.004)),b=way(P,Math.min(1
 const P_=(x,y,r=7.5)=>dot(x,y,r,COL.aa,`stroke="${X.pi3pE}" stroke-width="1.400"`)+T(x,y+4.4,'P',{s:r*1.65,w:700,c:'#5E3F08'});
 const smax=(a,b,k)=>(x,y)=>-BISL.smin(-a(x,y),-b(x,y),k);
 const lab=(x,y,s,c,o={})=>T(x,y,s,Object.assign({s:13.4,w:700,a:'start',c:c||INK},o));
-return{X,pr,lp,on,P_,smax,lab}})();
+/* цепь белка, которая движется вдоль пути P (точки [x,y]): a и b — расстояния от начала пути до С-конца и N-конца; волна привязана к цепи. track — сглаженный путь, at — точка на нём, где стоит y или x */
+const track=(P,n=10)=>{const o=[];for(let i=0;i<P.length-1;i++){const a=P[Math.max(0,i-1)],b=P[i],c=P[i+1],d=P[Math.min(P.length-1,i+2)];for(let j=0;j<n;j++){const t=j/n,q=t*t,w=q*t;o.push([0,1].map(k=>.5*(2*b[k]+(c[k]-a[k])*t+(2*a[k]-5*b[k]+4*c[k]-d[k])*q+(3*b[k]-a[k]-3*c[k]+d[k])*w)))}}o.push(P[P.length-1]);const D=[0];for(let i=1;i<o.length;i++)D.push(D[i-1]+Math.hypot(o[i][0]-o[i-1][0],o[i][1]-o[i-1][1]));return{P:o,D,L:D[D.length-1],at:l=>{let i=1;while(i<o.length-1&&D[i]<l)i++;const u=(l-D[i-1])/(D[i]-D[i-1]||1),x=o[i][0]-o[i-1][0],y=o[i][1]-o[i-1][1],m=Math.hypot(x,y)||1;return[o[i-1][0]+x*u,o[i-1][1]+y*u,x/m,y/m]}}};
+const cord=(k,a,b,o={})=>{if(b-a<2)return'';const q=[];for(let l=a;;l+=1.5){const e=Math.min(l,b),p=k.at(e),s=Math.sin((b-e)/(o.wl||12)*2*Math.PI)*(o.am?o.am(p[0],p[1]):o.a??3);q.push(f(p[0]-p[3]*s)+' '+f(p[1]+p[2]*s));if(e>=b)break}const d='M'+q.join('L'),w=o.w||3.2;return path(d,o.e||COL.crgE,w+2)+path(d,o.c||COL.crg,w)};
+return{X,pr,lp,on,P_,smax,lab,track,cord}})();
 const MF={};
 
 /* Детали семинаров 1 и 2 «Молекулярной биологии». Подключать после P12, BISL, K5, S4D (d4.js), S3K/S3I (s3.js), D (f0.js). */
@@ -1086,9 +1089,9 @@ if(o.atp==='hyd'){const P=[[sx-28,Yb-40],[sx-28,Yb+52]];z+=ar(sx-28,Yb-44,sx-28,
 if(key!=='fccp'&&key!=='antiol'){const lx=268,w=key==='oligo'?2.4:1.4;z+=trans(lx,Yt,{c:'#C3CEDA',e:'#5F7C93',k:.8})+ar(lx,Yt-36,lx,Yt+30,'#8E2F1B',w,'opacity=".6"',.75)+run([[lx,Yt-36],[lx,Yt+26]],1,2,4.8)+lab(lx,Yt-46,'утечка H⁺','#A8452F',{a:'middle'})}
 if(key==='fccp'){z+=[[250,Yt],[292,Yt]].map(([x,y],i)=>{const v=(t*4+i*.5)%1,q=v<.5?v*2:2-v*2,y0=L(y-14,y+14,q);return ar(x+15,y-36,x+15,y+34,'#8E2F1B',2.6,'opacity=".55"',.8)+box(x-9,y0-8,18,16,4,'#F3D27A','#8A6A12',1.4)+(v<.5?Hp(x,y0,4.6):'')}).join('')+lab(271,Yt-46,'FCCP','#7A5410',{a:'middle'})}
 /* АТФ */
-const ay=184;if(o.atp==='syn')z+=adp(76,ay)+ar(98,ay,128,ay,GO2,2.2)+atp(150,ay);if(o.atp==='hyd')z+=atp(76,ay)+ar(98,ay,128,ay,GO2,2.2)+adp(150,ay);
+const ay=186,pi_=x=>T(x,ay+4.8,'+ Pᵢ',{s:13.2,w:700,c:GO2});if(o.atp==='syn')z+=adp(72,ay)+pi_(106)+ar(121,ay,139,ay,GO2,2.2)+atp(161,ay);if(o.atp==='hyd')z+=atp(72,ay)+ar(94,ay,114,ay,GO2,2.2)+adp(136,ay)+pi_(170);
 /* импорт */
-if(imOn){const v=u==null?.62:(t*1.6)%1,Py=y=>y,y0=L(Yb+66,Yb-78,v);z+=wave([[tx,y0-34],[tx,y0+30]],{a:3,wl:12,w:3})+path(`M${tx} ${y0-36}V${y0-22}`,'#96402D',7)+path(`M${tx} ${y0-36}V${y0-22}`,'#E9A98F',4)}
+if(imOn){const v=u==null?.62:(t*1.6)%1,Py=y=>y,y0=L(Yb+46,Yb-62,v);z+=wave([[tx,y0-34],[tx,y0+30]],{a:3,wl:12,w:3})+path(`M${tx} ${y0-36}V${y0-22}`,'#96402D',7)+path(`M${tx} ${y0-36}V${y0-22}`,'#E9A98F',4)}
 else z+=wave([[tx,Yb+30],[tx,Yb+72]],{a:3,wl:12,w:3})+path(`M${tx} ${Yb+27}V${Yb+38}`,'#96402D',7)+path(`M${tx} ${Yb+27}V${Yb+38}`,'#E9A98F',4);
 /* Ca²⁺ */
 [[mx,Yb+44],[mx-14,Yb+56],[mx+14,Yb+58]].forEach(([x,y])=>z+=ca(x,y));
@@ -1136,7 +1139,7 @@ const inh=(x,y,s,o={})=>drug(x,y,o.r||6.5)+(s?T(o.x??x,o.y??y-12,s,{a:o.a||'midd
 return{LK,syn,chol,RED,nb,num,pc,bar,pn,spread,inh}})();
 
 /* Практикум 1, вопрос 1. 1b — неравновесие держит насос; 1a — что удерживает Δψ */
-(()=>{const{T,TT,dot,path,ar,box,INK,MUT}=P12,{gt,rbox,circ,flat,fld,L,S,cl,way,op,COL,wave,synth,vpump,trans,acid,mix,blob,hyd,memb}=K5,{org,Hp,sgn,ca,mid,val,atp,adp,drug,cv,wrap}=Q,{X,pr,lab}=D,{RED,nb,num,pc,bar,pn,spread,inh,LK,syn}=PQ;
+(()=>{const{T,TT,dot,path,ar,box,INK,MUT}=P12,{gt,rbox,circ,flat,fld,L,S,cl,way,op,COL,wave,synth,vpump,trans,acid,mix,blob,hyd,memb}=K5,{org,Hp,sgn,ca,mid,val,atp,adp,drug,cv,wrap}=Q,{X,pr,lab,track,cord}=D,{RED,nb,num,pc,bar,pn,spread,inh,LK,syn}=PQ;
 const CC={lys:'#C2477F',er:'#2F78B7',mito:'#7D4FA0'},CT={lys:'#8A2F5D',er:'#1F5F8A',mito:'#5B2E7D'},HB='#8E2F1B',CB='#A8452F';
 const sg=(x,y,c)=>T(x,y,c,{s:13.4,w:700});
 PR['1b']=c=>{const k=c.cmp,on=c.pump==='on',ts=M1.TIMES[c.ti],x=M1.val(k,on,ts),r=cl(M1.remain(k,x)),H=414,F0=320;let z='';const en=on?INK:MUT;
@@ -1204,16 +1207,18 @@ if(key==='ctrl'||key==='oligo'||key==='anti'){const lx=276;z+=trans(lx,Yt,{c:LK.
 if(key==='fccp')z+=gg('fccp',[[254,Yt],[296,Yt]].map(([x,y],i)=>{const v=(t*4+i*.5)%1,q=v<.5?v*2:2-v*2,y0=L(y-14,y+14,q);return ar(x+15,y-32,x+15,y+34,HB,2.8,hl,.8)+box(x-9,y0-8,18,16,4,'#F3D27A','#8A6A12',1.4)+(v<.5?Hp(x,y0,4.6):'')}).join('')+mid(275,Yt-40,'FCCP','#7A5410'));
 /* импорт: TOM в наружной мембране, TIM23 во внутренней */
 const x3=218,io=o.imp>.2;z+=gg('tim23',pr(GEO2.tom,x3,YO,.5,'#9FB2D8','#34497A',{w:1.5,fy:1})+box(x3-4.500,YO-22,9,36,4,'#E8EEF7','#34497A',1.1)+trans(x3,Yb,{off:!io,c:'#7CC0B0',e:'#1F6E5E',shut:!io}));
-{const v=u==null?(io?.5:0):io?(t*1.4)%1:0,y1=io?L(YO+44,Yb-20,v):Yb+42,Lc=66,P=[[x3,y1-4],[x3,Math.min(H-6,y1+Lc)]];z+=wave(P,{a:2.6,wl:11,w:2.8,c:COL.crg,e:COL.crgE})+path(`M${x3} ${y1-14}V${y1+2}`,'#7E2F22',7.4)+path(`M${x3} ${y1-14}V${y1+2}`,'#D9705A',4.6)}
+/* одна молекула: MTS впереди, цепь проходит TOM и TIM23, С-конец выходит из TIM23 последним, белок сворачивается в матриксе; без Δψ цепь останавливается перед TIM23 */
+{const v=u==null?.5:io?(t*1.4)%1:0,K=track([[262,404],[240,423],[208,423],[191,410],[199,396],[x3,391],[x3,378],[x3,150]]),Ym=y=>K.L-(y-150),Lm=16,Lc=106,yF=Yb-46,yT=Yb-25-Lm-3,s0=Ym(382),q0=io?L(s0,Ym(yF)+Lm+Lc,u==null?.47:S(v,.03,.9)):Ym(Yb+32),sc=Ym(yT),cut=cl((q0-sc)/24),N=Math.min(q0-Lm,Ym(yF)),nf=cl((q0-Lm-Ym(yF))/Lc),q=K.at(Math.min(q0,sc)-Lm/2),fo=io&&u!=null?(v>.94?1-S(v,.94,1):t>.5&&v<.06?S(v,0,.06):1):1;
+z+=op(fo,cord(K,q0-Lm-Lc,N,{am:(a,b)=>Math.abs(a-x3)<3&&b<YO+20?1.6:2.6,wl:11,w:2.8})+(nf>.02?K5.prot(x3,yF-2,11*Math.sqrt(nf),{c:COL.crg,e:COL.crgE}):'')+gt(q[0]+22*cut,q[1]-3*cut,box(-3.6,-8,7.2,16,3.4,'#D9705A','#7E2F22',1.4),Math.atan2(q[3],q[2])*180/Math.PI+90+50*cut))}
 /* Ca²⁺: VDAC и MCU */
 const mx=290,co=o.ca.tot<0;z+=gg('vdac',pr(GEO3.vdac,mx,YO,.5,'#C9B8E3','#5B4590',{w:1.5})+box(mx-5,YO-13,10,27,4,'#F6F2FB','#5B4590',1));
 z+=gg('mcu',[-1,1].map(d=>box(mx+d*13.6-1.7,Yb-11,3.4,23,1.7,'#F5EEEB','#A08A82',1.1)).join('')+pr(GEO3.mcu.mcu,mx,Yb,.44,'#EBDDD7','#A08A82',{w:1.5,fy:1}));
 z+=[[mx-13,YO+32],[mx+12,YO+38],[mx+28,YO+26]].map(p=>ca(p[0],p[1],4.4)).join('');z+=ca(mx-24,YO-18,4.4)+ca(mx+20,YO-22,4.4);
 /* заряды и TMRM */
 const n=Math.round(Math.abs(o.psi)/150*8);[3,6,1,4,7,0,5,2].slice(0,n).forEach(i=>{const y=Yt+42+i*14,q=i%2;z+=sgn(q?XR+13:XL-13,y,1)+sgn(q?XR-16:XL+16,y,0)});
-const nT=Math.round(14*Math.pow(Math.abs(o.psi)/150,1.5));z+=gg('tmrm',spread(nT,62,306,Yt+38,Yb-24,(a,b)=>!(a<226&&b<Yt+84)&&!(a>58&&a<160&&b>Yb-94)&&!(a>186&&a<330&&b>Yt+56&&b<Yt+106)&&!(Math.abs(a-x3)<20&&b>Yb-60)&&!(Math.abs(a-mx)<22&&b>Yb-60)&&!(a>258&&b<Yt+42),14,21).map(p=>dot(p[0],p[1],3.9,TM,'stroke="#fff" stroke-width=".8"')).join('')+[[24,15],[178,14]].map(p=>dot(p[0],p[1],3.9,TM,'stroke="#fff" stroke-width=".8"')).join(''));
+const nT=Math.round(14*Math.pow(Math.abs(o.psi)/150,1.5));z+=gg('tmrm',spread(nT,62,306,Yt+38,Yb-24,(a,b)=>!(a<226&&b<Yt+84)&&!(a>58&&a<176&&b>Yb-104)&&!(a>186&&a<330&&b>Yt+56&&b<Yt+106)&&!(a>x3-18&&a<x3+34&&b>Yb-64)&&!(Math.abs(a-mx)<22&&b>Yb-60)&&!(a>258&&b<Yt+42),14,21).map(p=>dot(p[0],p[1],3.9,TM,'stroke="#fff" stroke-width=".8"')).join('')+[[24,15],[178,14]].map(p=>dot(p[0],p[1],3.9,TM,'stroke="#fff" stroke-width=".8"')).join(''));
 z+=gg('resp',mid(150,Yt+54,tx('s1a_resp'),on?'#4C3B78':MUT))+(on?mid(150,Yt+71,tx('s1a_o2_on'),MUT,{w:500}):'')+val(252,Yt+76,'Δψ '+num(Math.round(o.psi))+nb+tx('u_mV'),'#1F5F8A',{s:16})+mid(252,Yt+94,'матрикс','#2E7D5B');
-{const y=Yb-42;z+=gg('atps',mid(sx,Yb+(blk?46:58),tx('s1a_atps'),blk?MUT:'#2F7A66'))+(blk?'':T(sx,Yb+73,tx('s1a_rx_'+o.atp),{s:13.4,w:700,c:GO2}))}
+{const y=Yb-42;z+=gg('atps',mid(sx,Yb+(blk?46:58),tx('s1a_atps'),blk?MUT:'#2F7A66'))+(blk?'':T(sx+4,Yb-84,tx('s1a_rx_'+o.atp),{s:13.4,w:700,c:GO2}))}
 z+=lab(12,20,'',X.cyt)+lab(36,19,tx('s1a_cyt'),X.cyt)+lab(358,19,tx('s1a_om'),'#2C5F8A',{a:'end'})+mid(108,60,'','#5B4590');
 z+=gg('tim23',lab(x3-18,Yb+34,'TIM23',io?'#1F6E5E':MUT,{a:'end'})+lab(184,YO+25,'TOM','#34497A',{a:'end'}))+gg('mcu',lab(mx+18,Yb+20,'MCU',MUT))+TT(mx,Yb+40,['вход Ca²⁺',co?'выгоден':'невыгоден'],{s:13.4,w:700,c:co?CB:MUT,h:15.5})+gg('vdac',mid(mx,YO+63,'VDAC','#5B4590'));
 z+=gg('glyc',box(10,YO+30,150,34,10,'#FFF6DC','#8A6A12',1.5)+T(85,YO+44,tx('s1a_glyc'),{s:13.4,w:700,c:'#5E470C'})+T(85,YO+59,tx('s1a_glyc_atp'),{s:13.4,c:'#5E470C'}));
@@ -1548,7 +1553,8 @@ function plotLines(cv, series, o){
   const pl = 34, pr = 10, pt = 10, pb = 24, w = W - pl - pr, h = Hh - pt - pb, X = x => pl + x / o.xmax * w, Y = y => pt + (1 - clamp(y, 0, o.ymax) / o.ymax) * h;
   c.font = '12px ' + cssVar('--f-mono'); c.fillStyle = cssVar('--muted'); c.strokeStyle = cssVar('--line'); c.lineWidth = 1;
   for (let i = 0; i <= o.xmax; i += o.xstep){ c.beginPath(); c.moveTo(X(i), pt); c.lineTo(X(i), pt + h); c.stroke();
-    const last = i + o.xstep > o.xmax; c.textAlign = last ? 'right' : 'center'; c.fillText(last ? i + ' ' + o.xunit : String(i), X(i), Hh - 7); }
+    const last = i + o.xstep > o.xmax, lt = Math.floor(o.xmax / o.xstep + 1e-9) * o.xstep; c.textAlign = last ? 'right' : 'center';
+    if (last || X(i) + c.measureText(String(i)).width / 2 < X(lt) - c.measureText(lt + ' ' + o.xunit).width - 4) c.fillText(last ? i + ' ' + o.xunit : String(i), X(i), Hh - 7); }
   c.textAlign = 'left';
   (o.yticks || [0, .5, 1]).forEach(v => { c.beginPath(); c.moveTo(pl, Y(v)); c.lineTo(pl + w, Y(v)); c.stroke(); c.fillText(fmt(v, 1), 3, Y(v) + 4); });
   c.setLineDash([5, 4]); c.strokeStyle = cssVar('--ink');

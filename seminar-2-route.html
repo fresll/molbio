@@ -1267,7 +1267,7 @@ RX.forEach(x=>{const[h,g]=ra(x);s+=`<g transform="rotate(${-g} ${x} ${Yc-h})">${
 const home=[[34,40,20],[84,56,-35],[130,30,60],[180,34,75],[298,64,30],[328,38,-40],[30,296,10],[82,302,75],[142,298,20],[204,304,80],[290,292,-25],[336,290,40]],ring=[[0],[1,0,-1],[2,1,-1],[3,2,-1],[0],[0],[0],[1,0,1],[2,1,1],[3,2,1],[0],[0]];
 home.forEach(([x,y,r],i)=>{const q=ring[i];if(!q[0]||st){s+=drp(x,y-(st&&y>200?8:0),r,{p:st});return}const w=S(rc,(q[0]-1)*.16,.6+q[0]*.13),rx=RX[q[1]],[h,g]=ra(rx),R=-g*PI/180,D0=42,ex=rx+Math.sin(R)*D0,ey=h+Math.cos(R)*D0;s+=drp(L(x,ex,w),L(y,Yc+q[2]*ey,w),L(r,q[2]<0?-g:180+g,w))});
 /* кольцо DRP1 охватывает место деления: видна передняя дуга */
-const rg=S(t,.55,.62)*(1-S(t,.78,.86));if(rg>0){const x=RX[1]+16,h=hN(x)+4,n=Math.max(2,Math.round(h/6.5));s+=op(rg,Array.from({length:n+1},(_,i)=>{const q=i/n*2-1;return gt(x+9*Math.sqrt(1-q*q),Yc+q*h,pr(Gm.drp,0,0,.22,X.drp,X.drpE,{w:1.2}),90+q*14)}).join(''))}
+const rg=S(t,.55,.62)*(1-S(t,.78,.86));if(rg>0){const x=X0-5,h=hN(X0)+4,n=Math.max(2,Math.round(h/6.5));s+=op(rg,Array.from({length:n+1},(_,i)=>{const q=i/n*2-1;return gt(x+9*Math.sqrt(1-q*q),Yc+q*h,pr(Gm.drp,0,0,.22,X.drp,X.drpE,{w:1.2}),90+q*14)}).join(''))}
 if(st)s+=gt(178,74,blob('M-26 -13L-6 -18L18 -15L27 -2L20 14L-4 17L-24 11L-14 -1Z','#C9B8E3','#5B4590',1.6)+T(3,4.8,'PKA',{s:13,w:700,c:'#3D2F66'}));
 s=fld(0,H,s);return{h:H,s,lg:st?[[X.er,'трубочка ЭПР'],[X.rec,'рецепторы DRP1'],[X.drp,'DRP1'],[X.pi3p,'фосфатная группа, Ser637',1]]:lg,mv:st?null:{dur:10000,lab:'Ход деления'},sync:st?null:[0,.04,.3,.58],at:[0,.27,.55,1]}};
 })();
@@ -1337,7 +1337,7 @@ z+=cyto.map((p,i)=>{if(i>=nA)return tok(p,0);const st=res.startsWith('one')?.05+
 /* Bem1 — Cdc24 у домена */
 if(fb&&res.startsWith('one')){const o=S(t,.3,.55);z+=op(o,[-16,0,16].map(d=>{const p=pt(a0+d,R-34);return gt(p[0],p[1],blob('M-11 -5Q-12 -11 -3 -10Q9 -12 12 -4Q13 5 5 8Q-4 10 -9 6Q-13 2 -11 -5Z','#9FB2D8','#34497A',1.5),a0+d+90)}).join(''))}
 if(cue)z+=gt(cx,cy-R-16,blob('M-20 4Q-22 -12 -8 -12Q0 -16 9 -12Q22 -12 20 4Q10 -2 0 -2Q-10 -2 -20 4Z','#C9B8E3','#5B4590',1.6))+lab(cx+28,cy-R-14,Z.cue,'#5B4590');
-z+=TT(cx,cy+R+34,[Z['out_'+res]],{s:14,w:700});
+z+=op(u==null?1:S(t,.72,.86),TT(cx,cy+R+34,[Z['out_'+res]],{s:14,w:700}));
 return{h:H-4,s:fld(0,H-4,z),lg:[['#F0B72F',Z.dom,1],['#D6DEE5','CDC42-GDP',1]].concat(cue?[['#C9B8E3',Z.cue]]:[]).concat(fb&&pool?[['#9FB2D8','Bem1 — Cdc24']]:[]),mv:{dur:6000,lab:'Распределение CDC42'}}};
 /* ---------- 2·24 ---------- */
 const parA=(x,y,a,k=.9)=>gt(x,y,blob('M-15 -2Q-16 -13 -5 -13Q0 -17 7 -12Q16 -11 14 -1Q15 8 5 8Q-3 12 -9 7Q-16 6 -15 -2Z','#F2C14E','#7A5410',1.5)+path('M-4 -12Q-1 -3 -8 6M5 -12Q2 -2 8 7','#7A5410',1.1),a,k),parB=(x,y,a,k=.9)=>gt(x,y,blob('M-12 1Q-14 -10 -3 -11Q9 -13 12 -3Q14 8 3 10Q-8 12 -12 1Z','#B9A5DA','#4C3B78',1.5),a,k);
@@ -1367,23 +1367,23 @@ z+=nucl(183,372,50,28);
 /* плотный контакт */
 if(tj)z+=[-1,1].map(d=>[0,8,16].map(k=>box((d<0?x0-18:x1-1),y0+30+k,19,5,2,'#33507A','#1B2E4B',1)).join('')).join('');
 /* белок: одна точка — 5 % */
-const N=v=>Math.round(v/5),pr1=(x,y,a)=>gt(x,y,box(-3.4,-8.5,6.8,17,3,cc[0],cc[1],1.2),a),nA=N(q.a),nB=N(q.b),nI=20-nA-nB;
+const N=v=>Math.round(v/5),pr1=(x,y,a)=>gt(x,y,box(-3.4,-8.5,6.8,17,3,cc[0],cc[1],1.2),a),nA=N(q.a),nB=N(q.b),nI=Math.max(0,20-nA-nB),tr=(x,y,a)=>gt(x,y,box(-6,-11,12,22,5.6,'#FFE08A','#8A6A12',1.4),a)+pr1(x,y,a);
 const tipA=[];mv.forEach((_,i)=>tipA.push([78+i*42,41,0],[78+i*42-13,60,90],[78+i*42+13,60,90],[78+i*42-13,80,90],[78+i*42+13,80,90]));const oA=[...Array(30).keys()].sort((a,b)=>(a*7%30)-(b*7%30));z+=oA.slice(0,nA).map(i=>pr1(...tipA[i])).join('');
 const pB=[[x0,220,90],[x1,250,90],[x0,300,90],[x1,340,90],[110,y1,0],[250,y1,0],[180,y1,0]];z+=pB.slice(0,nB).map(p=>pr1(...p)).join('');
 const ves=(x,y,rr,n)=>org(circ(x,y,rr),'#F4F8FB',x-rr,x+rr,y-rr,y+rr,ms)+[...Array(n).keys()].map(k=>{const a=k*2*PI/Math.max(1,n)-.6;return pr1(x+rr*Math.cos(a),y+rr*Math.sin(a),a*57.3+90)}).join('');
-if(nhe){const ex=150,ey=294;/* рециклирующая эндосома */const nE=my?3:Math.max(0,nI-1);z+=ves(ex,ey,24,nE)+gt(ex+30,ey-20,pr(GEO2.ran,0,0,.6,'#8CCBB8','#1F6E5E',{w:1.4}))+lab(ex+48,ey-16,l.rab,'#1F6E5E')+lab(ex+34,ey+8,l.endo.split(' ')[0],INK)+lab(ex+34,ey+24,l.endo.split(' ')[1],INK);
+if(nhe){const ex=150,ey=294;/* рециклирующая эндосома */const nE=my?3:nI;let TR='';z+=ves(ex,ey,24,nE)+gt(ex+30,ey-20,pr(GEO2.ran,0,0,.6,'#8CCBB8','#1F6E5E',{w:1.4}))+lab(ex+48,ey-16,l.rab,'#1F6E5E')+lab(ex+34,ey+8,l.endo.split(' ')[0],INK)+lab(ex+34,ey+24,l.endo.split(' ')[1],INK);
 /* актин и миозин Vb */
 const ax=my?122:132;z+=path(`M${ax} 262V${y0+26}`,'#8E3F2C',5.6)+path(`M${ax} 262V${y0+26}`,'#E3A58F',3,'stroke-dasharray="4 1.800" stroke-linecap="butt"');
-if(!my){const yy=L(232,y0+33,go),vy=yy-14,g2=S(fq,.1,.6),sg=fq>0?E.at(L(2.1,PI/2,S(fq,.45,1))):[xv+13*Math.cos(2.1),vy+13*Math.sin(2.1),2.1*180/PI+90];z+=path(`M${ax+4} ${yy}L${ax+20} ${yy-10}M${ax+4} ${yy+12}L${ax+20} ${yy-8}M${ax+20} ${yy-10}L${ax+36} ${yy-14}`,'#5B4590',4)+[[ax+3,yy],[ax+3,yy+12]].map(p=>gt(p[0],p[1],blob('M-5 -3Q-3 -7 3 -5Q8 -2 5 3Q0 7 -5 3Z','#B9A5DA','#5B4590',1.3))).join('')+(fq>0?'':ves(xv,vy,13,0))+pr1(...sg)+pr(GEO2.ran,xv+16-10*S(g2,0,.5),vy+8+30*g2,.3,'#8CCBB8','#1F6E5E',{w:1.2})+lab(212,200,l.myo,'#5B4590')}
+if(!my){const yy=L(232,y0+33,go),vy=yy-14,g2=S(fq,.1,.6),sg=fq>0?E.at(L(2.1,PI/2,S(fq,.45,1))):[xv+13*Math.cos(2.1),vy+13*Math.sin(2.1),2.1*180/PI+90];z+=path(`M${ax+4} ${yy}L${ax+20} ${yy-10}M${ax+4} ${yy+12}L${ax+20} ${yy-8}M${ax+20} ${yy-10}L${ax+36} ${yy-14}`,'#5B4590',4)+[[ax+3,yy],[ax+3,yy+12]].map(p=>gt(p[0],p[1],blob('M-5 -3Q-3 -7 3 -5Q8 -2 5 3Q0 7 -5 3Z','#B9A5DA','#5B4590',1.3))).join('')+(fq>0?'':ves(xv,vy,13,0))+(TR=tr(...sg),'')+pr(GEO2.ran,xv+16-10*S(g2,0,.5),vy+8+30*g2,.3,'#8CCBB8','#1F6E5E',{w:1.2})+lab(212,200,l.myo,'#5B4590')}
 else{const VV=[[90,144],[290,134],[90,192],[158,200],[200,188],[245,202],[288,190],[184,238],[238,240]],nv=nI-nE;z+=VV.slice(0,Math.max(3,Math.min(9,nv))).map(([x,y],i)=>ves(x,y,11.5,i<nv-9?2:i<nv?1:0)).join('')+mid(216,165,l.ves+' '+l.ves2,INK)}
 /* синтаксин 3 у апикальной мембраны */
-z+=[99,141,183,225,267].map(x=>{const k=run&&x===xv?S(go,.45,.85):0;return gt(x+9*k,y0+9+2*k,box(-3,-13,6,26,2.6,'#5FB48F','#1C5A44',1.3),-24*k)}).join('')+(my?'':lab(212,y0+38,l.stx,'#1C5A44'))+(my?lab(152,y0+42,l.stx,'#1C5A44'):'')}
-else{const yy=L(300,y0+19,go);z+=cv(`M${xv} 300V${y0+48}`,xv,300,xv,y0+40,INK,2.2,'stroke-dasharray="5 4" opacity=".7"')+(fq>0?pr1(...E.at(L(-.6,PI/2,S(fq,.45,1)))):ves(xv,yy,13,1))+lab(176,226,l.alt,INK)+lab(176,243,l.alt2,INK)+Array.from({length:Math.max(0,nI-1)},(_,i)=>ves([92,250,96][i%3],[250,290,320][i%3],12,1)).join('')}
+z+=[99,141,183,225,267].map(x=>{const k=run&&x===xv?S(go,.45,.85):0;return gt(x+9*k,y0+9+2*k,box(-3,-13,6,26,2.6,'#5FB48F','#1C5A44',1.3),-24*k)}).join('')+(my?'':lab(212,y0+38,l.stx,'#1C5A44'))+(my?lab(152,y0+42,l.stx,'#1C5A44'):'')+TR}
+else{const yy=L(300,y0+19,go);z+=cv(`M${xv} 300V${y0+48}`,xv,300,xv,y0+40,INK,2.2,'stroke-dasharray="5 4" opacity=".7"')+(fq>0?tr(...E.at(L(-.6,PI/2,S(fq,.45,1)))):ves(xv,yy,13,0)+tr(xv+13*Math.cos(-.6),yy+13*Math.sin(-.6),90-.6*57.3))+lab(176,226,l.alt,INK)+lab(176,243,l.alt2,INK)+Array.from({length:nI},(_,i)=>ves([92,250,96][i%3],[250,290,320][i%3],12,1)).join('')}
 z+=mid(183,24,Z.a,'#1F3F5E')+mid(183,y1+26,Z.b,'#1F3F5E')+mid(183,377,'ядро','#5B4590');
 /* доли и сопротивление */
 const B=[[Z.a,q.a],[Z.b,q.b],[Z.i,q.i]];let b='';B.forEach(([a,v],i)=>{const y=H+26+i*42;b+=T(12,y,a,{a:'start',s:13.4,w:700})+box(12,y+8,284,14,4,'#EDF2F6')+box(12,y+8,284*v/100,14,4,cc[0])+val(306,y+20,v+nb+'%',INK,{a:'start'})});
 const ter=r.ter==null?Z.ter_na:Math.round(r.ter*100)+nb+'% '+Z.of;b+=T(12,H+26+130,Z.ter+': '+ter,{a:'start',s:13.4,w:700});if(r.ter!=null)b+=box(12,H+26+138,284,14,4,'#EDF2F6')+box(12,H+26+138,284*r.ter,14,4,'#33507A');
-return{h:H+26+(r.ter==null?142:162),s:fld(0,H,z)+b,lg:[[cc[0],Z.cs[s.c||0]+': один знак — около 5 %']].concat(nhe?[['#E3A58F','актин']]:[]).concat(tj?[['#33507A',l.tj]]:[]),mv:nhe&&my?null:{dur:7000,lab:'Доставка к апикальной мембране'}}};
+return{h:H+26+(r.ter==null?142:162),s:fld(0,H,z)+b,lg:[[cc[0],Z.cs[s.c||0]+': один знак — около 5 %']].concat(nhe&&my?[]:[['#FFE08A','в ореоле — пример пути, вне долей']]).concat(nhe?[['#E3A58F','актин']]:[]).concat(tj?[['#33507A',l.tj]]:[]),mv:nhe&&my?null:{dur:7000,lab:'Доставка к апикальной мембране'}}};
 /* ---------- 2·30 ---------- */
 MBF.neuron=(Z,s,u)=>{const m=s.mode||0,q=Z.states[m],H=560,t=u==null?1:u,ax=170,Y0=196,Y1=436;let z=`<rect width="366" height="${H}" fill="#E9F3F9"/>`;
 /* клетка: тело, дендриты, аксон, окончание */
@@ -1404,7 +1404,7 @@ const AY=[286,346,404].slice(0,na),shift=u==null?0:t;z+=AY.map((y,i)=>{const go=
 z+=[[ax-20,476,20],[ax+22,472,-20]].slice(0,ny).map(p=>mk(...p,.38)).join('');
 /* гранула РНП на лизосоме */
 const rnp=(x,y)=>gt(x,y,dot(0,0,8.4,'#F1D8B0','stroke="#8A5A24" stroke-width="1.400"')+path('M-5 2q3 -6 5 0t5 -1','#D07A2E',2)+path('M-4 -3q3 -3 6 0','#D07A2E',1.6)),ly=(x,y)=>org(circ(x,y,9.5),acid(4.75),x-9.5,x+9.5,y-9.5,y+9.5,{h:2.8,r:1.25,sp:3.4,tw:.9});
-const ys=u==null?[318,378]:[(258+150*t),(300+130*((t+.3)%1))];z+=ys.map((y,i)=>ly(ax+(i?-14:14)*.72,y)+(q.rnp?rnp(ax+(i?-14:14)*.72,y-17.5):'')).join('');
+const ys=u==null?[318,378]:[258+130*t,318+110*t];z+=ys.map((y,i)=>ly(ax+(i?-14:14)*.72,y)+(q.rnp?rnp(ax+(i?-14:14)*.72,y-17.5):'')).join('');
 if(!q.rnp)z+=rnp(ax-24,156)+rnp(ax+40,96)+rnp(ax+20,152);
 z+=lab(224,174,Z.soma,INK)+lab(12,92,Z.dend,INK)+lab(ax+36,288,Z.axon,INK)+lab(ax+62,470,Z.syn,INK)+mid(170,548,'другой нейрон','#7A5A33')+(q.spines?lab(ax+60,372,Z.lg_spine+'и',INK):'');
 return{h:H,s:fld(0,H,z),lg:[['#B5654E',Z.lg_mito],[acid(4.75),Z.lg_lyso,1],['#F1D8B0',Z.lg_rnp,1]]  .concat([['#EAF1F6','синаптический пузырёк',1]]).concat(q.ais?[['#C0502F','анкирин G'],['#7FB2D6','белки мембраны начального сегмента']]:[]),mv:{dur:7000,lab:'Движение по аксону'}}};
